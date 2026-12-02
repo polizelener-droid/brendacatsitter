@@ -56,7 +56,7 @@ export const CoveragePricingMap: React.FC = () => {
           <a href="https://wa.me/5491161386748?text=Hola%20Bren%2C%20quer%C3%ADa%20consultar%20disponibilidad%20para%20una%20visita." target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#4a7ea0] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#3e6f8f]"><WhatsAppIcon className="h-5 w-5 fill-white text-white" />Hablar con Bren</a>
         </div>
       </div>
-      <div className="mt-5 flex flex-col gap-1.5 border-t border-[#275240]/10 pt-4 text-xs text-[#275240]/70 sm:flex-row sm:items-center sm:justify-between"><span className="inline-flex items-center gap-2 font-bold text-[#275240]"><Clock3 className="h-4 w-4" aria-hidden="true" /> Mis tarifas son por visitas de 45 minutos</span><span>Si tu barrio no aparece, consultame de todas formas.</span><span className="font-semibold text-[#275240]">De 4 a 6 gatos: adicional de $5.000 por visita por cada gato a partir del cuarto.</span><span className="font-bold text-[#275240]">Desde noviembre cambian las tarifas.</span></div>
+      <div className="mt-5 flex flex-col gap-1.5 border-t border-[#275240]/10 pt-4 text-xs text-[#275240]/70 sm:flex-row sm:items-center sm:justify-between"><span className="inline-flex items-center gap-2 font-bold text-[#275240]"><Clock3 className="h-4 w-4" aria-hidden="true" /> Mis tarifas son por visitas de 45 minutos</span><span>Si tu barrio no aparece, consultame de todas formas.</span><span className="font-semibold text-[#275240]">De 4 a 6 gatos: adicional fijo de $5.000 por visita.</span></div>
       <BudgetCalculatorSection />
     </div>
   );
