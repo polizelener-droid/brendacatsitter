@@ -23,6 +23,7 @@ export const ARGENTINA_HOLIDAYS: Record<string, string> = {
   '2027-02-09': 'Carnaval',
   '2027-03-24': 'Día Nacional de la Memoria por la Verdad y la Justicia',
   '2027-03-26': 'Viernes Santo',
+  '2027-04-02': 'Día del Veterano y de los Caídos en la Guerra de Malvinas',
 };
 
 export const ARGENTINA_NON_WORKING_DAYS: Record<string, string> = {
