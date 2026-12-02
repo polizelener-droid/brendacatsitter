@@ -24,6 +24,16 @@ export const ARGENTINA_HOLIDAYS: Record<string, string> = {
   '2027-03-24': 'Día Nacional de la Memoria por la Verdad y la Justicia',
   '2027-03-26': 'Viernes Santo',
   '2027-04-02': 'Día del Veterano y de los Caídos en la Guerra de Malvinas',
+  '2027-05-01': 'Día del Trabajador',
+  '2027-05-25': 'Día de la Revolución de Mayo',
+  '2027-06-20': 'Paso a la Inmortalidad del General Manuel Belgrano',
+  '2027-06-21': 'Paso a la Inmortalidad del General Martín Miguel de Güemes (trasladado)',
+  '2027-07-09': 'Día de la Independencia',
+  '2027-08-16': 'Paso a la Inmortalidad del General José de San Martín (trasladado)',
+  '2027-10-11': 'Día del Respeto a la Diversidad Cultural (trasladado)',
+  '2027-11-20': 'Día de la Soberanía Nacional',
+  '2027-12-08': 'Inmaculada Concepción de María',
+  '2027-12-25': 'Navidad',
 };
 
 export const ARGENTINA_NON_WORKING_DAYS: Record<string, string> = {
