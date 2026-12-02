@@ -1,4 +1,4 @@
-export const ARGENTINA_HOLIDAYS_2026: Record<string, string> = {
+export const ARGENTINA_HOLIDAYS: Record<string, string> = {
   '2026-01-01': 'Año Nuevo',
   '2026-02-16': 'Carnaval',
   '2026-02-17': 'Carnaval',
@@ -18,9 +18,15 @@ export const ARGENTINA_HOLIDAYS_2026: Record<string, string> = {
   '2026-11-24': 'Feriado',
   '2026-12-08': 'Inmaculada Concepción de María',
   '2026-12-25': 'Navidad',
+  '2027-01-01': 'Año Nuevo',
+  '2027-02-08': 'Carnaval',
+  '2027-02-09': 'Carnaval',
+  '2027-03-24': 'Día Nacional de la Memoria por la Verdad y la Justicia',
+  '2027-03-26': 'Viernes Santo',
 };
 
-export const ARGENTINA_NON_WORKING_DAYS_2026: Record<string, string> = {
+export const ARGENTINA_NON_WORKING_DAYS: Record<string, string> = {
   '2026-12-24': 'No laborable',
   '2026-12-31': 'No laborable',
+  '2027-03-25': 'Jueves Santo',
 };
