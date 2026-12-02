@@ -17,7 +17,7 @@ const zoneStyles: Record<ZoneKey, { tile: string; dot: string; card: string; tit
 };
 
 const coverageTiles: NeighborhoodTile[] = [
-  { name: 'Santos Lugares', zone: 'zone1' }, { name: 'Villa Devoto', zone: 'zone1' }, { name: 'Agronomía', zone: 'zone1' }, { name: 'Paternal', zone: 'zone1' }, { name: 'Villa Real', zone: 'zone1' },
+  { name: 'Santos Lugares', zone: 'zone1' }, { name: 'Villa Devoto', zone: 'zone1' }, { name: 'Agronomía', zone: 'zone1' }, { name: 'Paternal', zone: 'zone2' }, { name: 'Villa Real', zone: 'zone1' },
   { name: 'Vicente López', zone: 'zone1' }, { name: 'Saavedra', zone: 'zone1' }, { name: 'Núñez', zone: 'zone1' }, { name: 'Belgrano', zone: 'zone1' }, { name: 'Villa Pueyrredón', zone: 'zone1' },
   { name: 'Villa Urquiza', zone: 'zone1' }, { name: 'Coghlan', zone: 'zone1' }, { name: 'Colegiales', zone: 'zone1' }, { name: 'Villa Martelli', zone: 'zone1' },
   { name: 'Palermo', zone: 'zone2' }, { name: 'Recoleta', zone: 'zone2' }, { name: 'Villa Crespo', zone: 'zone2' }, { name: 'Chacarita', zone: 'zone2' },
