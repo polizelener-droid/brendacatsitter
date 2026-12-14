@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --font-serif: 'Montserrat', system-ui, sans-serif;
+}
+
 @layer base {
   html {
     scroll-padding-top: 5.5rem;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Montserrat', system-ui, sans-serif;
     background-color: #d7dfd2;
     color: #275240;
     overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Montserrat', system-ui, sans-serif;
   }
 }
 
