@@ -32,7 +32,11 @@ export const HeaderNav: React.FC = () => {
   return (
     <header className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${isScrolled ? 'border-b border-[#275240]/10 bg-[#e2e8dc]/95 py-2 shadow-xs backdrop-blur-md' : 'bg-transparent py-2.5'}`}>
       <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-9">
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); history.replaceState(null, '', window.location.pathname); setMobileMenuOpen(false); }} aria-label="Volver al inicio" className="flex shrink-0 items-center gap-2 rounded-full border border-[#275240]/10 bg-white/85 py-1 pl-1 pr-4 text-xs font-bold text-[#275240] shadow-2xs backdrop-blur-md transition-colors hover:bg-white">
+            <img src="/brenda-logo.jpg" alt="" className="h-9 w-9 rounded-full object-cover" />
+            Inicio
+          </a>
           <nav className="hidden items-center gap-1 rounded-full border border-[#275240]/10 bg-white/85 px-3 py-1.5 shadow-2xs backdrop-blur-md lg:flex">
             {navLinks.map((link) => (
               <a key={link.name} href={link.href} onClick={(e) => handleNavClick(e, link.href)} className="rounded-full px-3 py-1.5 text-xs font-semibold text-[#275240] transition-colors hover:bg-[#e2e8dc]">{link.name}</a>
