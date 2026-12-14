@@ -134,14 +134,19 @@ function mergeCats(baseCats: CatClient[], extraCats: CatClient[] = []): CatClien
 }
 
 async function fetchAdminCats(): Promise<CatClient[]> {
-  try {
-    const response = await fetch('/api/cats', { cache: 'no-store' });
-    if (!response.ok) return [];
-    const data = await response.json();
-    return Array.isArray(data?.cats) ? (data.cats as CatClient[]) : [];
-  } catch {
-    return [];
+  // Si /api/cats falla, se usa el catálogo publicado junto con la página.
+  for (const url of ['/api/cats', '/cats.json']) {
+    try {
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) continue;
+      const data = await response.json();
+      const cats = Array.isArray(data) ? data : data?.cats;
+      if (Array.isArray(cats) && cats.length) return cats as CatClient[];
+    } catch {
+      // probar la siguiente fuente
+    }
   }
+  return [];
 }
 
 export async function fetchSiteContent(): Promise<SiteContent> {
