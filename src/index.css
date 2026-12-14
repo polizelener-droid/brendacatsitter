@@ -22,6 +22,11 @@
   }
 }
 
+/* Títulos principales en mayúscula */
+h1, h2 {
+  text-transform: uppercase;
+}
+
 /* Homepage palette: replace stark white cards with a very light sage */
 .page-enter .bg-white {
   background-color: #f1f4ed !important;
