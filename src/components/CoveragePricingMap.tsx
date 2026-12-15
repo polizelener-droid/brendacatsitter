@@ -32,6 +32,73 @@ const zones = [
 
 const Tile: React.FC<{ tile: NeighborhoodTile }> = ({ tile }) => <div className={`inline-flex min-h-10 items-center justify-center rounded-2xl border px-3.5 py-2 text-center text-[11px] font-extrabold leading-tight sm:text-xs ${zoneStyles[tile.zone].tile}`}>{tile.name}</div>;
 
+// Ubicación aproximada del centro de cada barrio
+const coords: Record<string, [number, number]> = {
+  'Santos Lugares': [-34.601, -58.546], 'Villa Devoto': [-34.601, -58.515], 'Agronomía': [-34.592, -58.489], 'Paternal': [-34.598, -58.469], 'Villa Real': [-34.619, -58.524],
+  'Vicente López': [-34.526, -58.480], 'Saavedra': [-34.553, -58.488], 'Núñez': [-34.545, -58.463], 'Belgrano': [-34.562, -58.456], 'Villa Pueyrredón': [-34.582, -58.503],
+  'Villa Urquiza': [-34.573, -58.488], 'Coghlan': [-34.561, -58.475], 'Colegiales': [-34.575, -58.449], 'Villa Martelli': [-34.552, -58.509],
+  'Palermo': [-34.580, -58.424], 'Recoleta': [-34.588, -58.397], 'Villa Crespo': [-34.599, -58.442], 'Chacarita': [-34.588, -58.454],
+  'Parque Chas': [-34.585, -58.479], 'Almagro': [-34.609, -58.421], 'Caballito': [-34.619, -58.442], 'Flores': [-34.633, -58.462],
+  'San Isidro': [-34.472, -58.527], 'La Lucila': [-34.500, -58.490], 'Olivos': [-34.509, -58.496], 'Puerto Madero': [-34.612, -58.362],
+};
+
+const LEAFLET = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
+
+const InteractiveMap: React.FC = () => {
+  const box = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    let map: any;
+    let cancelled = false;
+
+    const draw = () => {
+      const L = (window as any).L;
+      if (cancelled || map || !L || !box.current) return;
+      map = L.map(box.current, { scrollWheelZoom: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(map);
+      const points: [number, number][] = [];
+      coverageTiles.forEach((tile) => {
+        const point = coords[tile.name];
+        const zone = zones.find((z) => z.key === tile.zone);
+        if (!point || !zone) return;
+        points.push(point);
+        const color = tile.zone === 'zone1' ? '#4a7ea0' : '#b0627f';
+        const prices = zone.prices.map(([label, price]) => `${label}: <b>${price}</b>`).join('<br>');
+        L.circleMarker(point, { radius: 9, color, weight: 2, fillColor: color, fillOpacity: 0.55 })
+          .addTo(map)
+          .bindTooltip(tile.name)
+          .bindPopup(`<b>${tile.name}</b> · ${zone.name}<br>${prices}`);
+      });
+      map.fitBounds(points, { padding: [20, 20] });
+    };
+
+    if (!document.getElementById('leaflet-css')) {
+      const css = document.createElement('link');
+      css.id = 'leaflet-css';
+      css.rel = 'stylesheet';
+      css.href = `${LEAFLET}leaflet.min.css`;
+      document.head.appendChild(css);
+    }
+    let script = document.getElementById('leaflet-js') as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'leaflet-js';
+      script.src = `${LEAFLET}leaflet.min.js`;
+      document.body.appendChild(script);
+    }
+    script.addEventListener('load', draw);
+    draw();
+
+    return () => {
+      cancelled = true;
+      script?.removeEventListener('load', draw);
+      map?.remove();
+    };
+  }, []);
+
+  return <div ref={box} className="relative z-0 mt-4 h-80 w-full overflow-hidden rounded-3xl border border-[#275240]/10 sm:h-96" aria-label="Mapa de zonas de cobertura" />;
+};
+
 export const CoveragePricingMap: React.FC = () => {
   return (
     <div id="zonas-presupuesto" className="mt-6 scroll-mt-24 rounded-[2rem] border border-[#275240]/12 bg-white p-5 shadow-sm sm:p-7">
@@ -43,6 +110,7 @@ export const CoveragePricingMap: React.FC = () => {
             <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(to_right,#27524012_1px,transparent_1px),linear-gradient(to_bottom,#27524012_1px,transparent_1px)] [background-size:28px_28px]" />
             <div className="relative flex flex-wrap gap-2.5">{coverageTiles.map((tile) => <Tile key={tile.name} tile={tile} />)}</div>
           </div>
+          <InteractiveMap />
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-extrabold">
             <span className={`inline-flex items-center gap-2 ${zoneStyles.zone1.title}`}><span className={`h-3 w-3 rounded-full ${zoneStyles.zone1.dot}`} /> Zona 1</span>
             <span className={`inline-flex items-center gap-2 ${zoneStyles.zone2.title}`}><span className={`h-3 w-3 rounded-full ${zoneStyles.zone2.dot}`} /> Zona 2</span>
