@@ -10,7 +10,7 @@ export const CatGallerySection: React.FC = () => {
     a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }),
   );
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(true);
   const selectedCat = selectedPhotoIndex === null ? null : cats[selectedPhotoIndex];
   const firstRow = cats.filter((_, index) => index % 2 === 0);
   const secondRow = cats.filter((_, index) => index % 2 !== 0);
@@ -37,11 +37,11 @@ export const CatGallerySection: React.FC = () => {
 
   if (!cats.length) return null;
 
-  const photoStrip = (rowCats: typeof cats, moving = false) => {
-    const loopCats = moving ? [...rowCats, ...rowCats] : rowCats;
+  const photoStrip = (rowCats: typeof cats, reverse = false) => {
+    const loopCats = [...rowCats, ...rowCats];
     return (
       <div className="group/strip overflow-hidden">
-        <div className={`flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${moving ? `animate-[cats-drift_240s_linear_infinite] ${isPaused ? '[animation-play-state:paused]' : 'group-hover/strip:[animation-play-state:paused]'}` : ''}`}>
+        <div className={`cats-motion-track flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${reverse ? 'animate-[cats-drift-reverse_240s_linear_infinite]' : 'animate-[cats-drift_240s_linear_infinite]'} ${isPaused ? '[animation-play-state:paused]' : 'group-hover/strip:[animation-play-state:paused]'}`}>
           {loopCats.map((cat, index) => {
             const originalIndex = cats.indexOf(cat);
             return (
@@ -73,6 +73,7 @@ export const CatGallerySection: React.FC = () => {
     <section id="fotos" className="overflow-hidden bg-[#f7f8f4] py-12 sm:py-16">
       <style>{`
         @keyframes cats-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes cats-drift-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
                 @media (prefers-reduced-motion: reduce) {
           .cats-motion-track { animation: none !important; }
         }
@@ -87,8 +88,8 @@ export const CatGallerySection: React.FC = () => {
         <div className="relative space-y-3 sm:space-y-4">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#f7f8f4] to-transparent sm:w-20" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#f7f8f4] to-transparent sm:w-20" />
-          {photoStrip(firstRow, true)}
-          {photoStrip(rowTwo)}
+          {photoStrip(firstRow)}
+          {photoStrip(rowTwo, true)}
         </div>
 
         <div className="mt-5 flex flex-col items-center gap-2">
@@ -99,7 +100,7 @@ export const CatGallerySection: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-full border border-[#cbd8c9] bg-white px-4 py-2 text-xs font-semibold text-[#275240] shadow-sm transition hover:bg-[#eaf0e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#66816d]"
           >
             {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            {isPaused ? 'Reanudar movimiento' : 'Pausar movimiento'}
+            {isPaused ? 'Activar movimiento' : 'Pausar movimiento'}
           </button>
           <p className="text-center text-[10px] font-medium tracking-wide text-[#789078] sm:text-xs">Tocá cualquier foto para verla más de cerca</p>
         </div>
