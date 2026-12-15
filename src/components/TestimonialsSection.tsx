@@ -65,8 +65,7 @@ export const TestimonialsSection: React.FC = () => {
                     <Quote className="w-6 h-6 text-[#b6c8b0] shrink-0" />
                   </div>
                   <p className="text-sm leading-relaxed text-[#275240] flex-1">{item.quote}</p>
-                  <div className="mt-5 pt-3 border-t border-[#e2e8dc] flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-[#52715d] truncate">{item.catName && !['mis amores', 'mis michis'].includes(item.catName.trim().toLowerCase()) ? `🐾 ${item.catName}` : ''}</span>
+                  <div className="mt-5 pt-3 border-t border-[#e2e8dc] flex items-center justify-end">
                     <Heart className="w-4 h-4 text-[#8b6680] shrink-0" />
                   </div>
                 </article>
