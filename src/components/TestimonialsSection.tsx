@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useContent } from '../content/ContentContext';
 import {
-  Star,
   CheckCircle,
   ChevronLeft,
   ChevronRight,
@@ -156,10 +155,6 @@ export const TestimonialsSection: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1 text-amber-500 bg-[#e2e8dc]/60 px-2.5 py-1 rounded-md border border-[#e2e8dc]">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                        <span className="text-[11px] font-bold text-[#275240]">5.0</span>
-                      </div>
                     </div>
 
                     <p className="text-[#275240] text-xs sm:text-sm leading-relaxed font-normal mb-5 italic">
