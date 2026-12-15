@@ -173,7 +173,7 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
 
           {/* Nombres de barrios sin cobertura (solo CABA, como referencia) */}
           <g className="hidden sm:block">
-            {REGIONS.filter((r) => (!r.tile || !coverageTiles.some((tile) => tile.name === r.tile)) && r.kind === 'caba' && !(Math.abs(r.lx - BIG_LABEL.x) < 95 && r.ly > BIG_LABEL.y - 22 && r.ly < BIG_LABEL.y + 30)).map((r) => (
+            {REGIONS.filter((r) => (!r.tile || !coverageTiles.some((tile) => tile.name === r.tile)) && !['Palermo', 'Recoleta', 'Almagro', 'Caballito', 'Flores', 'Puerto Madero'].includes(r.name) && r.kind === 'caba' && !(Math.abs(r.lx - BIG_LABEL.x) < 95 && r.ly > BIG_LABEL.y - 22 && r.ly < BIG_LABEL.y + 30)).map((r) => (
               <RegionLabel key={r.name} x={r.lx} y={r.ly} name={r.name} size={7.5} weight={600} fill="#275240" opacity={0.42} />
             ))}
           </g>
