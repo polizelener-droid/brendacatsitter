@@ -30,7 +30,7 @@ export const WhyHomeCareSection: React.FC = () => {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="font-display text-2xl font-extrabold text-[#275240] sm:text-3xl">Qué incluye cada visita</h2>
-          <span className="text-sm font-semibold text-[#275240]/65">45 minutos conmigo en tu domicilio</span>
+          <span className="text-sm font-semibold text-[#275240]/65">Visitas de 45 minutos en tu domicilio</span>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
