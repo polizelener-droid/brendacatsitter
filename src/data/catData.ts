@@ -512,6 +512,7 @@ export const COVERAGE_NEIGHBORHOODS = [
   'Flores',
   'San Isidro',
   'Acassuso',
+  'Villa Ortuzar',
   'La Lucila',
   'Olivos',
   'Puerto Madero',
