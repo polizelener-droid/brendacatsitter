@@ -20,9 +20,11 @@ const coverageTiles: NeighborhoodTile[] = [
   { name: 'Santos Lugares', zone: 'zone1' }, { name: 'Villa Devoto', zone: 'zone1' }, { name: 'Agronomía', zone: 'zone1' }, { name: 'Villa Real', zone: 'zone1' },
   { name: 'Vicente López', zone: 'zone1' }, { name: 'Saavedra', zone: 'zone1' }, { name: 'Núñez', zone: 'zone1' }, { name: 'Belgrano', zone: 'zone1' }, { name: 'Villa Pueyrredón', zone: 'zone1' },
   { name: 'Villa Urquiza', zone: 'zone1' }, { name: 'Coghlan', zone: 'zone1' }, { name: 'Colegiales', zone: 'zone1' }, { name: 'Villa Martelli', zone: 'zone1' },
+  { name: 'Sáenz Peña', zone: 'zone1' }, { name: 'San Martín', zone: 'zone1' }, { name: 'Villa del Parque', zone: 'zone1' }, { name: 'Monte Castro', zone: 'zone1' },
   { name: 'Palermo', zone: 'zone2' }, { name: 'Recoleta', zone: 'zone2' }, { name: 'Villa Crespo', zone: 'zone2' }, { name: 'Chacarita', zone: 'zone2' }, { name: 'Paternal', zone: 'zone2' },
   { name: 'Parque Chas', zone: 'zone2' }, { name: 'Almagro', zone: 'zone2' }, { name: 'Caballito', zone: 'zone2' }, { name: 'Flores', zone: 'zone2' },
   { name: 'San Isidro', zone: 'zone2' }, { name: 'La Lucila', zone: 'zone2' }, { name: 'Olivos', zone: 'zone2' }, { name: 'Puerto Madero', zone: 'zone2' },
+  { name: 'Munro', zone: 'zone2' }, { name: 'Florida', zone: 'zone2' }, { name: 'Martínez', zone: 'zone2' },
 ];
 
 const zones = [
@@ -39,6 +41,8 @@ const coords: Record<string, [number, number]> = {
   'Villa Urquiza': [-34.573, -58.488], 'Coghlan': [-34.561, -58.475], 'Colegiales': [-34.575, -58.449], 'Villa Martelli': [-34.552, -58.509],
   'Palermo': [-34.580, -58.424], 'Recoleta': [-34.588, -58.397], 'Villa Crespo': [-34.599, -58.442], 'Chacarita': [-34.588, -58.454],
   'Parque Chas': [-34.585, -58.479], 'Almagro': [-34.609, -58.421], 'Caballito': [-34.619, -58.442], 'Flores': [-34.633, -58.462],
+  'Sáenz Peña': [-34.601, -58.532], 'San Martín': [-34.575, -58.537], 'Villa del Parque': [-34.605, -58.492], 'Monte Castro': [-34.619, -58.506],
+  'Munro': [-34.530, -58.522], 'Florida': [-34.533, -58.492], 'Martínez': [-34.492, -58.507],
   'San Isidro': [-34.472, -58.527], 'La Lucila': [-34.500, -58.490], 'Olivos': [-34.509, -58.496], 'Puerto Madero': [-34.612, -58.362],
 };
 
