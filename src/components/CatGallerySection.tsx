@@ -4,7 +4,7 @@ import { CAT_CLIENTS, type CatClient } from '../data/catData';
 import { useContent } from '../content/ContentContext';
 import { ChevronLeft, ChevronRight, Grid2X2, Images, Search, X } from 'lucide-react';
 
-type GalleryView = 'multiple' | 'grid';
+type GalleryView = 'map' | 'multiple' | 'grid';
 const INITIAL_VISIBLE_CATS = 20;
 const CATS_PER_LOAD = 20;
 
@@ -12,7 +12,7 @@ export const CatGallerySection: React.FC = () => {
   const { cats: remoteCats } = useContent();
   const cats = [...(remoteCats?.length ? remoteCats : CAT_CLIENTS)].sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }));
   const trackRef = useRef<HTMLDivElement>(null);
-  const [viewMode, setViewMode] = useState<GalleryView>('multiple');
+  const [viewMode, setViewMode] = useState<GalleryView>('map');
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_CATS);
   const [searchQuery, setSearchQuery] = useState('');
@@ -103,6 +103,9 @@ export const CatGallerySection: React.FC = () => {
               <p className="mt-1 text-xs text-[#275240]/60 sm:text-sm">Algunos de los gatitos que me confiaron sus familias.</p>
             </div>
             <div className="inline-flex w-fit rounded-full border border-[#275240]/10 bg-[#e2e8dc] p-1">
+              <button type="button" onClick={() => setViewMode('map')} aria-pressed={viewMode === 'map'} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition sm:text-sm ${viewMode === 'map' ? 'bg-[#275240] text-white shadow-sm' : 'text-[#275240]/70 hover:text-[#275240]'}`}>
+                🐾 Mapa
+              </button>
               <button type="button" onClick={() => setViewMode('multiple')} aria-pressed={viewMode === 'multiple'} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition sm:text-sm ${viewMode === 'multiple' ? 'bg-[#275240] text-white shadow-sm' : 'text-[#275240]/70 hover:text-[#275240]'}`}>
                 <Images className="h-3.5 w-3.5" aria-hidden="true" /> Ver varias
               </button>
@@ -127,7 +130,26 @@ export const CatGallerySection: React.FC = () => {
             </div>
           </div>
 
-          {viewMode === 'multiple' ? (
+          {viewMode === 'map' ? (
+            <div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[#275240]/70">Tocá un michi para conocerlo.</p>
+                <button type="button" disabled={!filteredCats.length} onClick={() => setSelectedPhotoIndex(cats.indexOf(filteredCats[Math.floor(Math.random() * filteredCats.length)]))} className="rounded-full bg-[#275240] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1e3f32]">
+                  Sorprendeme
+                </button>
+              </div>
+              <div className="h-[28rem] overflow-y-auto rounded-3xl border border-[#275240]/10 bg-[#f7f7f3] p-3 [background-image:linear-gradient(to_right,#2752400f_1px,transparent_1px),linear-gradient(to_bottom,#2752400f_1px,transparent_1px)] [background-size:28px_28px]">
+                <div className="flex flex-wrap justify-center gap-x-2 gap-y-3 pb-4">
+                  {filteredCats.map((cat: CatClient, position) => (
+                    <button key={cat.id} type="button" onClick={() => setSelectedPhotoIndex(cats.indexOf(cat))} aria-label={`Ver foto de ${cat.name}`} className={`group flex w-20 flex-col items-center gap-1 ${position % 2 ? 'translate-y-3' : ''}`}>
+                      <img src={cat.image} alt="" loading="lazy" referrerPolicy="no-referrer" className={`h-16 w-16 rounded-full border-4 object-cover object-top shadow-sm transition duration-200 group-hover:scale-125 group-focus-visible:scale-125 sm:h-[4.5rem] sm:w-[4.5rem] ${position % 3 ? 'border-[#a8c9df]' : 'border-[#dfb4c9]'}`} />
+                      <span className="max-w-full truncate text-[10px] font-bold text-[#275240]">{cat.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : viewMode === 'multiple' ? (
             <div className="relative">
               <button type="button" onClick={() => scrollCards('left')} aria-label="Ver michis anteriores" className="absolute -left-2 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#275240]/15 bg-white text-[#275240] shadow-sm transition hover:bg-[#e2e8dc] sm:flex">
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
