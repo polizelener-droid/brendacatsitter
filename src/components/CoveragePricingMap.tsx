@@ -97,7 +97,7 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
   const activeTile = coverageTiles.find((t) => t.name === activeName) ?? null;
   const activeZone = activeTile ? zones.find((z) => z.key === activeTile.zone)! : null;
   const activeRegion = activeTile ? tileRegion.get(activeTile.name) ?? null : null;
-  const covered = REGIONS.filter((r) => r.tile);
+  const covered = REGIONS.filter((r) => r.tile && coverageTiles.some((tile) => tile.name === r.tile));
   const ordered = activeRegion ? [...covered.filter((r) => r !== activeRegion), activeRegion] : covered;
   const left = activeRegion ? (activeRegion.lx / MAP_W) * 100 : 0;
   const top = activeRegion ? (activeRegion.ly / MAP_H) * 100 : 0;
@@ -122,7 +122,7 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
 
         {/* Barrios y localidades fuera de cobertura */}
         <g strokeLinejoin="round">
-          {REGIONS.filter((r) => !r.tile).map((r) => (
+          {REGIONS.filter((r) => !r.tile || !coverageTiles.some((tile) => tile.name === r.tile)).map((r) => (
             <path key={r.kind + r.name} d={r.d} fill={r.kind === 'caba' ? '#f7f6f0' : '#e9ece3'} stroke="#ffffff" strokeWidth={r.kind === 'base' ? 2 : r.kind === 'caba' ? 1.2 : 0.9} />
           ))}
         </g>
@@ -173,7 +173,7 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
 
           {/* Nombres de barrios sin cobertura (solo CABA, como referencia) */}
           <g className="hidden sm:block">
-            {REGIONS.filter((r) => !r.tile && r.kind === 'caba' && !(Math.abs(r.lx - BIG_LABEL.x) < 95 && r.ly > BIG_LABEL.y - 22 && r.ly < BIG_LABEL.y + 30)).map((r) => (
+            {REGIONS.filter((r) => (!r.tile || !coverageTiles.some((tile) => tile.name === r.tile)) && r.kind === 'caba' && !(Math.abs(r.lx - BIG_LABEL.x) < 95 && r.ly > BIG_LABEL.y - 22 && r.ly < BIG_LABEL.y + 30)).map((r) => (
               <RegionLabel key={r.name} x={r.lx} y={r.ly} name={r.name} size={7.5} weight={600} fill="#275240" opacity={0.42} />
             ))}
           </g>
