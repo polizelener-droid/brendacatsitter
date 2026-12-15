@@ -511,6 +511,7 @@ export const COVERAGE_NEIGHBORHOODS = [
   'Caballito',
   'Flores',
   'San Isidro',
+  'Acassuso',
   'La Lucila',
   'Olivos',
   'Puerto Madero',
