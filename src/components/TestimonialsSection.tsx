@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useContent } from '../content/ContentContext';
-import { CheckCircle, ChevronLeft, ChevronRight, Heart, MessageCircle, Send } from 'lucide-react';
+import { CheckCircle, ChevronLeft, ChevronRight, Heart, MessageCircle, Send, Pause, Play } from 'lucide-react';
 
 export const TestimonialsSection: React.FC = () => {
   const { testimonials } = useContent();
@@ -24,7 +24,7 @@ export const TestimonialsSection: React.FC = () => {
     if (isPaused || maxIndex === 0) return;
     const timer = window.setInterval(() => {
       setCurrentIndex((index) => index >= maxIndex ? 0 : index + 1);
-    }, 5500);
+    }, 7000);
     return () => window.clearInterval(timer);
   }, [isPaused, maxIndex]);
 
@@ -49,6 +49,9 @@ export const TestimonialsSection: React.FC = () => {
             <p className="mt-2 text-sm text-[#52715d]">Mensajes de quienes ya confiaron en mí.</p>
           </div>
           <div className="flex items-center gap-2 self-start sm:self-auto">
+            <button onClick={() => setIsPaused((paused) => !paused)} aria-label={isPaused ? "Reanudar carrusel" : "Pausar carrusel"} title={isPaused ? "Reanudar" : "Pausar"} className="w-10 h-10 rounded-full bg-white border border-[#275240]/15 text-[#275240] flex items-center justify-center hover:bg-[#f7f9f5] transition-colors">
+              {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+            </button>
             <button onClick={() => move(-1)} aria-label="Opiniones anteriores" className="w-10 h-10 rounded-full bg-white border border-[#275240]/15 text-[#275240] flex items-center justify-center hover:bg-[#f7f9f5] transition-colors">
               <ChevronLeft className="w-5 h-5" />
             </button>
