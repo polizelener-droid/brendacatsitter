@@ -23,7 +23,7 @@ export const HeaderNav: React.FC = () => {
   const navLinks = [
     { name: 'Servicios & Tarifas', href: '#servicios' },
     { name: 'Sobre Mí', href: '#sobre-mi' },
-    { name: 'Clientes Felices', href: '#fotos' },
+    { name: 'Clientes Felices', href: '#resenas' },
     { name: 'Testimonios', href: '#resenas' },
     { name: 'Cobertura', href: '#zonas-presupuesto' },
     { name: 'Contacto', href: '#contacto' },
