@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CAT_CLIENTS } from '../data/catData';
 import { useContent } from '../content/ContentContext';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
 export const CatGallerySection: React.FC = () => {
   const { cats: remoteCats } = useContent();
@@ -10,6 +10,7 @@ export const CatGallerySection: React.FC = () => {
     a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }),
   );
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
   const selectedCat = selectedPhotoIndex === null ? null : cats[selectedPhotoIndex];
   const firstRow = cats.filter((_, index) => index % 2 === 0);
   const secondRow = cats.filter((_, index) => index % 2 !== 0);
@@ -40,7 +41,7 @@ export const CatGallerySection: React.FC = () => {
     const loopCats = [...rowCats, ...rowCats];
     return (
       <div className="group/strip overflow-hidden">
-        <div className={`flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${reverse ? 'animate-[cats-drift-reverse_100s_linear_infinite]' : 'animate-[cats-drift_100s_linear_infinite]'} group-hover/strip:[animation-play-state:paused]`}>
+        <div className={`flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${reverse ? 'animate-[cats-drift-reverse_180s_linear_infinite]' : 'animate-[cats-drift_180s_linear_infinite]'} ${isPaused ? '[animation-play-state:paused]' : 'group-hover/strip:[animation-play-state:paused]'}`}>
           {loopCats.map((cat, index) => {
             const originalIndex = cats.indexOf(cat);
             return (
@@ -91,7 +92,18 @@ export const CatGallerySection: React.FC = () => {
           {photoStrip(rowTwo, true)}
         </div>
 
-        <p className="mt-5 text-center text-[10px] font-medium tracking-wide text-[#789078] sm:text-xs">Tocá cualquier foto para verla más de cerca</p>
+        <div className="mt-5 flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsPaused((paused) => !paused)}
+            aria-pressed={isPaused}
+            className="inline-flex items-center gap-2 rounded-full border border-[#cbd8c9] bg-white px-4 py-2 text-xs font-semibold text-[#275240] shadow-sm transition hover:bg-[#eaf0e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#66816d]"
+          >
+            {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            {isPaused ? 'Reanudar movimiento' : 'Pausar movimiento'}
+          </button>
+          <p className="text-center text-[10px] font-medium tracking-wide text-[#789078] sm:text-xs">Tocá cualquier foto para verla más de cerca</p>
+        </div>
       </div>
 
       {selectedCat && createPortal(
