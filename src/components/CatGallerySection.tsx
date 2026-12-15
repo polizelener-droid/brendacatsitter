@@ -40,7 +40,7 @@ export const CatGallerySection: React.FC = () => {
     const loopCats = [...rowCats, ...rowCats];
     return (
       <div className="group/strip overflow-hidden">
-        <div className={`flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${reverse ? 'animate-[cats-drift-reverse_48s_linear_infinite]' : 'animate-[cats-drift_48s_linear_infinite]'} group-hover/strip:[animation-play-state:paused]`}>
+        <div className={`flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${reverse ? 'animate-[cats-drift-reverse_100s_linear_infinite]' : 'animate-[cats-drift_100s_linear_infinite]'} group-hover/strip:[animation-play-state:paused]`}>
           {loopCats.map((cat, index) => {
             const originalIndex = cats.indexOf(cat);
             return (
