@@ -18,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<ContentProvider><HomePage /></ContentProvider>} />
         <Route path="/presupuesto" element={<ContentProvider><BudgetPage /></ContentProvider>} />
+        <Route path="/gatos" element={<Navigate to="/#fotos" replace />} />
         <Route path="/admin/*" element={<Admin2Route />} />
         <Route path="/fotos/*" element={<PhotoPanel />} />
         <Route path="/admin2" element={<Admin2Route />} />
