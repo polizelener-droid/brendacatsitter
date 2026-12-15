@@ -60,8 +60,9 @@ export const BudgetCalculatorSection: React.FC = () => {
   }, 0);
   const whatsappNumber = zone === 1 ? '5491161386748' : '5491166906291';
   const contactName = zone === 1 ? 'Bren' : 'Poli';
-  const selectedDatesText = selectedDateObjects.length ? selectedDateObjects.map((date) => date.toLocaleDateString('es-AR')).join(', ') : 'Todavía no seleccioné fechas';
-  const whatsappMessage = [`Hola ${contactName}! Calculé un presupuesto desde la página web.`, `• Zona de cobertura: Zona ${zone}`, `• Cantidad de gatos: ${cats}`, `• Fechas elegidas: ${selectedDatesText}`, `• Presupuesto estimado: ${formatPesos(total)}`, 'Quería consultar disponibilidad y confirmar el valor final.'].join('\n');
+  const shortDates = selectedDateObjects.map((date) => date.toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' }));
+  const datesText = shortDates.length > 1 ? `${shortDates.slice(0, -1).join(', ')} y ${shortDates[shortDates.length - 1]}` : shortDates[0] ?? '';
+  const whatsappMessage = `Hola ${contactName}! ¿Cómo estás? Quería saber si podés cuidar a ${cats === 1 ? 'mi michi' : `mis ${cats} michis`} ${shortDates.length === 1 ? 'el' : 'los días'} ${datesText}. Estoy en Zona ${zone} y el presupuesto de la web me dio ${formatPesos(total)}. ¡Gracias!`;
   const whatsappUrl = buildWhatsAppUrl(whatsappNumber, whatsappMessage);
   const year = viewDate.getFullYear(); const month = viewDate.getMonth(); const firstDay = new Date(year, month, 1); const daysInMonth = new Date(year, month + 1, 0).getDate(); const mondayFirstOffset = (firstDay.getDay() + 6) % 7;
   const calendarCells = Array.from({ length: mondayFirstOffset + daysInMonth }, (_, index) => index < mondayFirstOffset ? null : index - mondayFirstOffset + 1);
