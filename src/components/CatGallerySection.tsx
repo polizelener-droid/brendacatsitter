@@ -37,11 +37,11 @@ export const CatGallerySection: React.FC = () => {
 
   if (!cats.length) return null;
 
-  const photoStrip = (rowCats: typeof cats, reverse = false) => {
-    const loopCats = [...rowCats, ...rowCats];
+  const photoStrip = (rowCats: typeof cats, moving = false) => {
+    const loopCats = moving ? [...rowCats, ...rowCats] : rowCats;
     return (
       <div className="group/strip overflow-hidden">
-        <div className={`flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${reverse ? 'animate-[cats-drift-reverse_180s_linear_infinite]' : 'animate-[cats-drift_180s_linear_infinite]'} ${isPaused ? '[animation-play-state:paused]' : 'group-hover/strip:[animation-play-state:paused]'}`}>
+        <div className={`flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4 ${moving ? `animate-[cats-drift_240s_linear_infinite] ${isPaused ? '[animation-play-state:paused]' : 'group-hover/strip:[animation-play-state:paused]'}` : ''}`}>
           {loopCats.map((cat, index) => {
             const originalIndex = cats.indexOf(cat);
             return (
@@ -73,8 +73,7 @@ export const CatGallerySection: React.FC = () => {
     <section id="fotos" className="overflow-hidden bg-[#f7f8f4] py-12 sm:py-16">
       <style>{`
         @keyframes cats-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        @keyframes cats-drift-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-        @media (prefers-reduced-motion: reduce) {
+                @media (prefers-reduced-motion: reduce) {
           .cats-motion-track { animation: none !important; }
         }
       `}</style>
@@ -88,8 +87,8 @@ export const CatGallerySection: React.FC = () => {
         <div className="relative space-y-3 sm:space-y-4">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#f7f8f4] to-transparent sm:w-20" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#f7f8f4] to-transparent sm:w-20" />
-          {photoStrip(firstRow)}
-          {photoStrip(rowTwo, true)}
+          {photoStrip(firstRow, true)}
+          {photoStrip(rowTwo)}
         </div>
 
         <div className="mt-5 flex flex-col items-center gap-2">
