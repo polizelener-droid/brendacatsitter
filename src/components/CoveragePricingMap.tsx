@@ -2,6 +2,7 @@ import React from 'react';
 import { Clock3, PawPrint } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { BudgetCalculatorSection } from './BudgetCalculatorSection';
+import { CABA_D, MAP_H, MAP_W, REGIONS, WATER_D } from './coverageMapShapes';
 
 type ZoneKey = 'zone1' | 'zone2';
 
@@ -52,111 +53,60 @@ const Tile: React.FC<{ tile: NeighborhoodTile; state: Hover }> = ({ tile, state 
   );
 };
 
-// Ubicación aproximada del centro de cada barrio
-const coords: Record<string, [number, number]> = {
-  'Santos Lugares': [-34.601, -58.546], 'Villa Devoto': [-34.601, -58.515], 'Agronomía': [-34.592, -58.489], 'Paternal': [-34.598, -58.469], 'Villa Real': [-34.619, -58.524],
-  'Vicente López': [-34.526, -58.480], 'Saavedra': [-34.553, -58.488], 'Núñez': [-34.545, -58.463], 'Belgrano': [-34.562, -58.456], 'Villa Pueyrredón': [-34.582, -58.503],
-  'Villa Urquiza': [-34.573, -58.488], 'Coghlan': [-34.561, -58.475], 'Colegiales': [-34.575, -58.449], 'Villa Martelli': [-34.552, -58.509],
-  'Palermo': [-34.580, -58.424], 'Recoleta': [-34.588, -58.397], 'Villa Crespo': [-34.599, -58.442], 'Chacarita': [-34.588, -58.454],
-  'Parque Chas': [-34.585, -58.479], 'Almagro': [-34.609, -58.421], 'Caballito': [-34.619, -58.442], 'Flores': [-34.633, -58.462],
-  'Sáenz Peña': [-34.601, -58.532], 'San Martín': [-34.575, -58.537], 'Villa del Parque': [-34.605, -58.492], 'Monte Castro': [-34.619, -58.506],
-  'Munro': [-34.530, -58.522], 'Florida': [-34.533, -58.492], 'Martínez': [-34.492, -58.507],
-  'San Isidro': [-34.472, -58.527], 'La Lucila': [-34.500, -58.490], 'Olivos': [-34.509, -58.496], 'Puerto Madero': [-34.612, -58.362],
-};
-
-// Proyección simple (equirectangular corregida por latitud) a un lienzo SVG propio
-const BOUNDS = { north: -34.460, south: -34.712, west: -58.560, east: -58.333 };
-const MAP_W = 600;
-const LAT_K = Math.cos((34.55 * Math.PI) / 180);
-const SCALE = MAP_W / ((BOUNDS.east - BOUNDS.west) * LAT_K);
-const MAP_H = Math.round((BOUNDS.north - BOUNDS.south) * SCALE);
-const project = ([lat, lng]: [number, number]): [number, number] => [(lng - BOUNDS.west) * LAT_K * SCALE, (BOUNDS.north - lat) * SCALE];
-
-// Curva suave (Catmull-Rom → Bézier) para que costa y avenida se vean orgánicas
-const smoothPath = (pts: [number, number][]) => {
-  const p = pts.map(project);
-  let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
-  for (let i = 0; i < p.length - 1; i++) {
-    const p0 = p[i - 1] ?? p[i];
-    const p1 = p[i];
-    const p2 = p[i + 1];
-    const p3 = p[i + 2] ?? p2;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
-  return d;
-};
-
-const coastline: [number, number][] = [
-  [-34.430, -58.540], [-34.462, -58.508], [-34.478, -58.494], [-34.495, -58.481], [-34.512, -58.471], [-34.527, -58.460],
-  [-34.537, -58.449], [-34.541, -58.437], [-34.549, -58.424], [-34.557, -58.411], [-34.567, -58.401], [-34.578, -58.388],
-  [-34.587, -58.373], [-34.598, -58.359], [-34.611, -58.349], [-34.626, -58.345], [-34.638, -58.348], [-34.660, -58.337],
-  [-34.690, -58.318],
-];
-// Límite de la Ciudad: Av. General Paz → Riachuelo → costa
-const generalPaz: [number, number][] = [
-  [-34.535, -58.462], [-34.540, -58.474], [-34.546, -58.490], [-34.554, -58.502], [-34.567, -58.513], [-34.583, -58.523],
-  [-34.598, -58.530], [-34.615, -58.531], [-34.632, -58.530], [-34.648, -58.527], [-34.665, -58.515], [-34.683, -58.497],
-  [-34.697, -58.478], [-34.704, -58.462],
-];
-const riachuelo: [number, number][] = [
-  [-34.704, -58.462], [-34.695, -58.451], [-34.683, -58.440], [-34.670, -58.427], [-34.661, -58.414], [-34.656, -58.398],
-  [-34.650, -58.384], [-34.643, -58.370], [-34.638, -58.358], [-34.637, -58.348],
-];
-const cityCoast: [number, number][] = [
-  [-34.626, -58.345], [-34.611, -58.349], [-34.598, -58.359], [-34.587, -58.373], [-34.578, -58.388], [-34.567, -58.401],
-  [-34.557, -58.411], [-34.549, -58.424], [-34.541, -58.437], [-34.537, -58.449],
-];
-
-const COAST_D = smoothPath(coastline);
-const WATER_D = `${COAST_D} L${MAP_W + 40},${MAP_H + 40} L${MAP_W + 40},-40 Z`;
-const CITY_D = `${smoothPath([...generalPaz, ...riachuelo.slice(1), ...cityCoast])} Z`;
-const GRAL_PAZ_D = smoothPath(generalPaz);
-const RIACHUELO_D = smoothPath([[-34.712, -58.470], ...riachuelo]);
-const P = (lat: number, lng: number) => project([lat, lng]);
-
-// Dónde va el nombre de cada barrio respecto de su punto (r: derecha, l: izquierda, t: arriba, b: abajo)
-type Side = 'r' | 'l' | 't' | 'b' | 'bs' | 'ts' | 'rt';
-const labelSide: Record<string, Side> = {
-  'San Isidro': 'r', 'Martínez': 'r', 'La Lucila': 'r', 'Olivos': 'l', 'Vicente López': 'r', 'Munro': 'l', 'Florida': 'b',
-  'Núñez': 'r', 'Villa Martelli': 'l', 'Saavedra': 't', 'Coghlan': 'b', 'Belgrano': 'r', 'San Martín': 't', 'Villa Urquiza': 'r',
-  'Colegiales': 'b', 'Palermo': 'r', 'Recoleta': 'r', 'Villa Pueyrredón': 'l', 'Parque Chas': 't', 'Agronomía': 'l', 'Chacarita': 'r',
-  'Paternal': 'r', 'Villa Crespo': 'r', 'Almagro': 'r', 'Caballito': 'r', 'Flores': 'r', 'Puerto Madero': 'b', 'Villa Devoto': 'rt',
-  'Sáenz Peña': 'b', 'Santos Lugares': 'ts', 'Villa del Parque': 'r', 'Villa Real': 'l', 'Monte Castro': 'r',
-};
-const labelPos = (side: Side) =>
-  side === 'r' ? { dx: 13, dy: 3.6, anchor: 'start' as const } :
-  side === 'l' ? { dx: -13, dy: 3.6, anchor: 'end' as const } :
-  side === 't' ? { dx: 0, dy: -14, anchor: 'middle' as const } :
-  side === 'bs' ? { dx: -12, dy: 21, anchor: 'start' as const } :
-  side === 'rt' ? { dx: 12, dy: -6, anchor: 'start' as const } :
-  side === 'ts' ? { dx: -8, dy: -14, anchor: 'start' as const } :
-  { dx: 0, dy: 21, anchor: 'middle' as const };
-
 const markerColors: Record<ZoneKey, { fill: string; stroke: string; soft: string }> = {
-  zone1: { fill: '#8fc1df', stroke: '#4a7ea0', soft: '#dff1fb' },
-  zone2: { fill: '#e4a9c6', stroke: '#b0627f', soft: '#f8ddea' },
+  zone1: { fill: '#a9d1ea', stroke: '#4a7ea0', soft: '#dcedf8' },
+  zone2: { fill: '#eab9d1', stroke: '#b0627f', soft: '#f7dcea' },
+};
+
+const tileRegion = new Map(REGIONS.filter((r) => r.tile).map((r) => [r.tile as string, r]));
+const BIG_LABEL = { x: MAP_W * 0.36, y: MAP_H * 0.82 };
+// Ajustes a mano donde el barrio es muy chico para su nombre
+const LABEL_OVERRIDE: Record<string, [number, number]> = { 'Santos Lugares': [30, 478] };
+
+// Nombres largos en dos renglones para que entren dentro de cada barrio
+const splitName = (name: string) => {
+  if (name.length <= 10 || !name.includes(' ')) return [name];
+  const words = name.split(' ');
+  let best = [name];
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' ');
+    const b = words.slice(i).join(' ');
+    const diff = Math.abs(a.length - b.length);
+    if (diff < bestDiff) { bestDiff = diff; best = [a, b]; }
+  }
+  return best;
+};
+
+const RegionLabel: React.FC<{ x: number; y: number; name: string; size: number; weight: number; fill: string; opacity: number; halo?: string }> = ({ x, y, name, size, weight, fill, opacity, halo }) => {
+  const lines = splitName(name);
+  const lh = size * 1.1;
+  const y0 = y + size * 0.35 - ((lines.length - 1) * lh) / 2;
+  return (
+    <text x={x} textAnchor="middle" fontSize={size} fontWeight={weight} fill={fill} fillOpacity={opacity}
+      stroke={halo} strokeWidth={halo ? 2.6 : 0} strokeOpacity={halo ? 0.9 : 0} strokeLinejoin="round" paintOrder="stroke"
+      style={{ transition: 'fill-opacity 200ms' }}>
+      {lines.map((l, i) => <tspan key={l} x={x} y={y0 + i * lh}>{l}</tspan>)}
+    </text>
+  );
 };
 
 const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
   const activeName = state.name ?? state.selected;
   const activeTile = coverageTiles.find((t) => t.name === activeName) ?? null;
   const activeZone = activeTile ? zones.find((z) => z.key === activeTile.zone)! : null;
-  const ordered = activeTile ? [...coverageTiles.filter((t) => t.name !== activeTile.name), activeTile] : coverageTiles;
-  const [ax, ay] = activeTile ? project(coords[activeTile.name]) : [0, 0];
-  const left = (ax / MAP_W) * 100;
-  const top = (ay / MAP_H) * 100;
+  const activeRegion = activeTile ? tileRegion.get(activeTile.name) ?? null : null;
+  const covered = REGIONS.filter((r) => r.tile);
+  const ordered = activeRegion ? [...covered.filter((r) => r !== activeRegion), activeRegion] : covered;
+  const left = activeRegion ? (activeRegion.lx / MAP_W) * 100 : 0;
+  const top = activeRegion ? (activeRegion.ly / MAP_H) * 100 : 0;
   const shiftX = left < 22 ? '-12%' : left > 78 ? '-88%' : '-50%';
   const below = top < 22;
 
   return (
-    <div className="relative w-full overflow-hidden rounded-3xl border border-[#275240]/10 bg-[#f7f7f3]" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
-      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="absolute inset-0 h-full w-full select-none" role="img" aria-label="Mapa de zonas de cobertura" onClick={() => state.setSelected(null)}>
+    <div className="relative w-full overflow-hidden rounded-3xl border border-[#275240]/10 bg-[#e9ece3]" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
+      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="absolute inset-0 h-full w-full select-none" role="img" aria-label="Mapa de barrios de Buenos Aires con zonas de cobertura" onClick={() => state.setSelected(null)}>
         <defs>
-          <pattern id="cov-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-            <path d="M28 0H0V28" fill="none" stroke="#275240" strokeOpacity="0.06" strokeWidth="1" />
-          </pattern>
           <pattern id="cov-waves" width="44" height="18" patternUnits="userSpaceOnUse">
             <path d="M2 10c5-5 9-5 14 0s9 5 14 0" fill="none" stroke="#4a7ea0" strokeOpacity="0.16" strokeWidth="1.6" strokeLinecap="round" />
           </pattern>
@@ -164,113 +114,93 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
             <stop offset="0" stopColor="#e6f4fb" />
             <stop offset="1" stopColor="#cfe6f3" />
           </linearGradient>
-          <filter id="cov-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" /></filter>
-          <radialGradient id="cov-glow" cx="0.55" cy="0.62" r="0.55">
-            <stop offset="0" stopColor="#ffffff" stopOpacity="0.85" />
-            <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-          </radialGradient>
         </defs>
-
-        <rect width={MAP_W} height={MAP_H} fill="#ebeee5" />
-        <path d={CITY_D} fill="#fbfaf5" />
-        <rect width={MAP_W} height={MAP_H} fill="url(#cov-grid)" />
-
-        <g filter="url(#cov-blur)" opacity="0.8">
-          {coverageTiles.map((tile) => {
-            const [x, y] = project(coords[tile.name]);
-            return <circle key={tile.name} cx={x} cy={y} r="30" fill={markerColors[tile.zone].soft} />;
-          })}
-        </g>
 
         <path d={WATER_D} fill="url(#cov-water)" />
         <path d={WATER_D} fill="url(#cov-waves)" />
-        <path d={COAST_D} fill="none" stroke="#ffffff" strokeWidth="7" strokeLinecap="round" />
-        <path d={COAST_D} fill="none" stroke="#a8c9df" strokeWidth="2" strokeLinecap="round" />
-        <path d={RIACHUELO_D} fill="none" stroke="#ffffff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={RIACHUELO_D} fill="none" stroke="#a8c9df" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
 
-        <path d={GRAL_PAZ_D} fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" />
-        <path d={GRAL_PAZ_D} fill="none" stroke="#275240" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="7 5" strokeLinecap="round" />
-
-        <g fontFamily="Montserrat, system-ui, sans-serif" fontWeight="800" style={{ textTransform: 'uppercase' }} pointerEvents="none">
-          <text x={P(-34.560, -58.368)[0]} y={P(-34.560, -58.368)[1]} textAnchor="middle" fontSize="13" letterSpacing="3" fill="#4a7ea0" fillOpacity="0.6">Río de la</text>
-          <text x={P(-34.560, -58.368)[0]} y={P(-34.560, -58.368)[1] + 18} textAnchor="middle" fontSize="13" letterSpacing="3" fill="#4a7ea0" fillOpacity="0.6">Plata</text>
-          <text x={P(-34.668, -58.470)[0]} y={P(-34.668, -58.470)[1]} textAnchor="middle" fontSize="17" letterSpacing="3" fill="#275240" fillOpacity="0.55">Ciudad de</text>
-          <text x={P(-34.668, -58.470)[0]} y={P(-34.668, -58.470)[1] + 22} textAnchor="middle" fontSize="17" letterSpacing="3" fill="#275240" fillOpacity="0.55">Buenos Aires</text>
-          <text x={P(-34.668, -58.470)[0]} y={P(-34.668, -58.470)[1] + 42} textAnchor="middle" fontSize="9" letterSpacing="3" fill="#275240" fillOpacity="0.4">CABA</text>
-          <text x="18" y={P(-34.690, 0)[1]} textAnchor="start" fontSize="10" letterSpacing="2.5" fill="#275240" fillOpacity="0.35">Provincia de</text>
-          <text x="18" y={P(-34.690, 0)[1] + 14} textAnchor="start" fontSize="10" letterSpacing="2.5" fill="#275240" fillOpacity="0.35">Buenos Aires</text>
-          <text x="18" y={P(-34.488, 0)[1]} textAnchor="start" fontSize="11" letterSpacing="3" fill="#275240" fillOpacity="0.35">Zona Norte</text>
-          <text transform={`translate(${P(-34.652, -58.381)[0]} ${P(-34.652, -58.381)[1] + 16}) rotate(30)`} textAnchor="middle" fontSize="8" letterSpacing="2" fill="#4a7ea0" fillOpacity="0.8">Riachuelo</text>
-          <text transform={`translate(${P(-34.676, -58.515)[0] - 10} ${P(-34.676, -58.515)[1]}) rotate(-48)`} textAnchor="middle" fontSize="8" letterSpacing="2" fill="#275240" fillOpacity="0.5">Av. Gral. Paz</text>
+        {/* Barrios y localidades fuera de cobertura */}
+        <g strokeLinejoin="round">
+          {REGIONS.filter((r) => !r.tile).map((r) => (
+            <path key={r.kind + r.name} d={r.d} fill={r.kind === 'caba' ? '#f7f6f0' : '#e9ece3'} stroke="#ffffff" strokeWidth={r.kind === 'base' ? 2 : r.kind === 'caba' ? 1.2 : 0.9} />
+          ))}
         </g>
 
-        <g className="hidden sm:block" fontFamily="Montserrat, system-ui, sans-serif" pointerEvents="none">
-          {coverageTiles.map((tile) => {
-            const [x, y] = project(coords[tile.name]);
-            const { dx, dy, anchor } = labelPos(labelSide[tile.name] ?? 'r');
-            const isActive = tile.name === activeName;
-            return (
-              <text key={tile.name} x={x + dx} y={y + dy} textAnchor={anchor} fontSize="10.5" fontWeight={isActive ? 900 : 700}
-                fill={isActive ? markerColors[tile.zone].stroke : '#275240'} fillOpacity={activeTile && !isActive ? 0.45 : 0.85}
-                stroke="#fbfaf5" strokeWidth="3.2" strokeLinejoin="round" paintOrder="stroke" style={{ transition: 'fill-opacity 200ms' }}>
-                {tile.name}
-              </text>
-            );
-          })}
-        </g>
+        <path d={WATER_D} fill="none" stroke="#a8c9df" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d={CABA_D} fill="none" stroke="#275240" strokeOpacity="0.5" strokeWidth="2.2" strokeLinejoin="round" />
 
-        <g transform={`translate(${MAP_W - 30} 32)`} opacity="0.5">
-          <circle r="15" fill="#ffffff" stroke="#275240" strokeOpacity="0.15" />
-          <path d="M0 -10 L4 2 L0 0 L-4 2 Z" fill="#275240" />
-          <text y="11" textAnchor="middle" fontSize="7" fontWeight="800" fill="#275240">N</text>
-        </g>
-
-        {ordered.map((tile) => {
-          const [x, y] = project(coords[tile.name]);
+        {/* Barrios con cobertura */}
+        {ordered.map((r) => {
+          const tile = coverageTiles.find((t) => t.name === r.tile)!;
           const c = markerColors[tile.zone];
-          const isActive = tile.name === activeName;
-          const dimmed = activeTile && !isActive;
+          const isActive = r === activeRegion;
+          const dimmed = activeRegion && !isActive;
           return (
-            <g
-              key={tile.name}
-              transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
+            <path
+              key={r.tile}
+              d={r.d}
               role="button"
               tabIndex={0}
               aria-label={`${tile.name}, ${zones.find((z) => z.key === tile.zone)!.name}`}
               className="cursor-pointer outline-none"
-              style={{ opacity: dimmed ? 0.55 : 1, transition: 'opacity 200ms' }}
+              fill={isActive ? c.fill : c.soft}
+              fillOpacity={dimmed ? 0.75 : 1}
+              stroke={c.stroke}
+              strokeOpacity={isActive ? 1 : 0.55}
+              strokeWidth={isActive ? 2.6 : 1.2}
+              strokeLinejoin="round"
+              style={{ transition: 'fill 200ms, fill-opacity 200ms, stroke-width 200ms' }}
               onMouseEnter={() => state.setName(tile.name)}
               onMouseLeave={() => state.setName(null)}
               onFocus={() => state.setName(tile.name)}
               onBlur={() => state.setName(null)}
               onClick={(e) => { e.stopPropagation(); state.setSelected(state.selected === tile.name ? null : tile.name); }}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state.setSelected(tile.name); } }}
-            >
-              <circle r="24" fill="transparent" />
-              {isActive && (
-                <circle r="12" fill={c.fill} fillOpacity="0.45" className="cov-pulse" />
-              )}
-              <circle r={isActive ? 12.5 : 9.5} fill={c.soft} stroke="#ffffff" strokeWidth="3.5" style={{ transition: 'r 200ms' }} />
-              <circle r={isActive ? 10 : 7} fill={c.fill} stroke={c.stroke} strokeWidth="2" style={{ transition: 'r 200ms' }} />
-              {isActive && (
-                <g fill="#ffffff" transform="scale(0.42)">
-                  <ellipse cx="0" cy="4" rx="6" ry="5" />
-                  <circle cx="-7" cy="-3" r="2.6" />
-                  <circle cx="-2.5" cy="-7.5" r="2.6" />
-                  <circle cx="2.5" cy="-7.5" r="2.6" />
-                  <circle cx="7" cy="-3" r="2.6" />
-                </g>
-              )}
-            </g>
+            />
           );
         })}
+
+        <g fontFamily="Montserrat, system-ui, sans-serif" pointerEvents="none">
+          <g fontWeight="800" style={{ textTransform: 'uppercase' }}>
+            <text x={MAP_W * 0.83} y={MAP_H * 0.36} textAnchor="middle" fontSize="13" letterSpacing="3" fill="#4a7ea0" fillOpacity="0.6">Río de la</text>
+            <text x={MAP_W * 0.83} y={MAP_H * 0.36 + 18} textAnchor="middle" fontSize="13" letterSpacing="3" fill="#4a7ea0" fillOpacity="0.6">Plata</text>
+            <text x={BIG_LABEL.x} y={BIG_LABEL.y} textAnchor="middle" fontSize="16" letterSpacing="3" fill="#275240" fillOpacity="0.5" stroke="#f7f6f0" strokeWidth="4" paintOrder="stroke">Ciudad de</text>
+            <text x={BIG_LABEL.x} y={BIG_LABEL.y + 20} textAnchor="middle" fontSize="16" letterSpacing="3" fill="#275240" fillOpacity="0.5" stroke="#f7f6f0" strokeWidth="4" paintOrder="stroke">Buenos Aires</text>
+            <text x="16" y={MAP_H - 46} textAnchor="start" fontSize="9.5" letterSpacing="2.5" fill="#275240" fillOpacity="0.4">Provincia de</text>
+            <text x="16" y={MAP_H - 33} textAnchor="start" fontSize="9.5" letterSpacing="2.5" fill="#275240" fillOpacity="0.4">Buenos Aires</text>
+          </g>
+
+          {/* Nombres de barrios sin cobertura (solo CABA, como referencia) */}
+          <g className="hidden sm:block">
+            {REGIONS.filter((r) => !r.tile && r.kind === 'caba' && !(Math.abs(r.lx - BIG_LABEL.x) < 95 && r.ly > BIG_LABEL.y - 22 && r.ly < BIG_LABEL.y + 30)).map((r) => (
+              <RegionLabel key={r.name} x={r.lx} y={r.ly} name={r.name} size={7.5} weight={600} fill="#275240" opacity={0.42} />
+            ))}
+          </g>
+
+          {/* Nombres de barrios con cobertura */}
+          <g className="hidden sm:block">
+            {covered.map((r) => {
+              const tile = coverageTiles.find((t) => t.name === r.tile)!;
+              const isActive = r === activeRegion;
+              return (
+                <RegionLabel key={r.tile} x={LABEL_OVERRIDE[r.tile!]?.[0] ?? r.lx} y={LABEL_OVERRIDE[r.tile!]?.[1] ?? r.ly} name={tile.name} size={isActive ? 12 : 10.5} weight={isActive ? 900 : 800}
+                  fill={isActive ? '#1f4334' : '#275240'} opacity={activeRegion && !isActive ? 0.45 : 0.9} halo={markerColors[tile.zone].soft} />
+              );
+            })}
+          </g>
+        </g>
+
+        <g transform={`translate(${MAP_W - 30} 32)`} opacity="0.55" pointerEvents="none">
+          <circle r="15" fill="#ffffff" stroke="#275240" strokeOpacity="0.15" />
+          <path d="M0 -10 L4 2 L0 0 L-4 2 Z" fill="#275240" />
+          <text y="11" textAnchor="middle" fontSize="7" fontWeight="800" fill="#275240">N</text>
+        </g>
       </svg>
 
-      {activeTile && activeZone && (
+      {activeTile && activeZone && activeRegion && (
         <div
           className="pointer-events-none absolute z-10"
-          style={{ left: `${left}%`, top: `${top}%`, transform: `translate(${shiftX}, ${below ? '22px' : 'calc(-100% - 22px)'})` }}
+          style={{ left: `${left}%`, top: `${top}%`, transform: `translate(${shiftX}, ${below ? '18px' : 'calc(-100% - 18px)'})` }}
         >
           <div className={`whitespace-nowrap rounded-2xl border bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur ${activeTile.zone === 'zone1' ? 'border-[#a8c9df]' : 'border-[#dfb4c9]'}`}>
             <div className="flex items-center gap-2">
@@ -290,6 +220,7 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
           Tocá un barrio para ver su tarifa
         </div>
       )}
+      <div className="pointer-events-none absolute bottom-1.5 left-3 text-[9px] font-medium text-[#275240]/45">© OpenStreetMap · GCBA</div>
     </div>
   );
 };
