@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { CAT_CLIENTS } from '../data/catData';
 import { useContent } from '../content/ContentContext';
 
@@ -26,8 +28,47 @@ const SHOWCASES = [
 export const CatGallerySection: React.FC = () => {
   const { cats: remoteCats } = useContent();
   const cats = (remoteCats?.length ? remoteCats : CAT_CLIENTS).filter((cat) => Boolean(cat.image));
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const selectedCat = selectedPhotoIndex === null ? null : cats[selectedPhotoIndex];
+
+  useEffect(() => {
+    if (selectedPhotoIndex === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedPhotoIndex(null);
+      if (event.key === 'ArrowLeft') {
+        setSelectedPhotoIndex((index) => index === null ? index : (index - 1 + cats.length) % cats.length);
+      }
+      if (event.key === 'ArrowRight') {
+        setSelectedPhotoIndex((index) => index === null ? index : (index + 1) % cats.length);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedPhotoIndex, cats.length]);
 
   if (!cats.length) return null;
+
+  const photoButton = (cat: typeof cats[number], className: string, index: number, alt: string) => (
+    <button
+      type="button"
+      key={cat.id}
+      onClick={() => setSelectedPhotoIndex(index)}
+      aria-label="Ver foto ampliada"
+      className={`group/photo block h-full w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#66816d] ${className}`}
+    >
+      <img
+        src={cat.image}
+        alt={alt}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        className="h-full w-full object-cover transition duration-500 group-hover/photo:scale-105"
+      />
+    </button>
+  );
 
   return (
     <section id="fotos" className="overflow-hidden bg-[#f7f8f4] py-16 sm:py-24">
@@ -51,48 +92,36 @@ export const CatGallerySection: React.FC = () => {
 
         <div className="grid gap-5 lg:grid-cols-3">
           {SHOWCASES.map((item, cardIndex) => {
-            const photos = cats.filter((_, index) => index % SHOWCASES.length === cardIndex);
-            const selectedPhotos = photos.length ? photos : cats.slice(cardIndex, cardIndex + 1);
-            const cover = selectedPhotos[0];
-            const supporting = selectedPhotos.slice(1);
+            const photos = cats
+              .map((cat, index) => ({ cat, index }))
+              .filter(({ index }) => index % SHOWCASES.length === cardIndex);
+            const cover = photos[0];
 
             return (
               <article
                 key={item.number}
                 className="group overflow-hidden rounded-[1.6rem] border border-[#275240]/10 bg-white shadow-[0_12px_40px_rgba(39,82,64,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(39,82,64,0.12)]"
               >
-                <div className="relative aspect-[5/4] overflow-hidden bg-[#e2e8dc]">
-                  <img
-                    src={cover.image}
-                    alt="Gato cuidado en su hogar"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14231c]/45 via-transparent to-transparent" />
-                  <span className="absolute left-5 top-5 rounded-full border border-white/40 bg-white/85 px-3 py-1.5 text-[9px] font-bold tracking-[0.16em] text-[#275240] backdrop-blur-sm">
-                    {item.tag}
-                  </span>
-                  <span className="absolute bottom-4 right-5 font-display text-5xl font-black text-white/80">
-                    {item.number}
-                  </span>
-                </div>
-
-                {supporting.length > 0 && (
-                  <div className="grid grid-cols-3 gap-1.5 bg-white p-1.5 sm:grid-cols-4">
-                    {supporting.map((cat) => (
-                      <div key={cat.id} className="aspect-square overflow-hidden rounded-lg bg-[#e2e8dc]">
-                        <img
-                          src={cat.image}
-                          alt="Otra visita de BrendaCatSitter"
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    ))}
+                {cover && (
+                  <div className="relative aspect-[5/4] overflow-hidden bg-[#e2e8dc]">
+                    {photoButton(cover.cat, 'absolute inset-0', cover.index, 'Foto de un gato cuidado por Brenda')}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14231c]/45 via-transparent to-transparent" />
+                    <span className="pointer-events-none absolute left-5 top-5 rounded-full border border-white/40 bg-white/85 px-3 py-1.5 text-[9px] font-bold tracking-[0.16em] text-[#275240] backdrop-blur-sm">
+                      {item.tag}
+                    </span>
+                    <span className="pointer-events-none absolute bottom-4 right-5 font-display text-5xl font-black text-white/80">
+                      {item.number}
+                    </span>
                   </div>
                 )}
+
+                <div className="grid grid-cols-3 gap-1.5 bg-white p-1.5 sm:grid-cols-4">
+                  {photos.slice(1).map(({ cat, index }) => (
+                    <div key={cat.id} className="aspect-square overflow-hidden rounded-lg bg-[#e2e8dc]">
+                      {photoButton(cat, '', index, 'Foto de otro gato cuidado por Brenda')}
+                    </div>
+                  ))}
+                </div>
 
                 <div className="p-5 pb-6 sm:p-6">
                   <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#91a18e]">
@@ -113,11 +142,36 @@ export const CatGallerySection: React.FC = () => {
         <div className="mt-9 flex items-center justify-center gap-3 text-center">
           <span className="h-px w-10 bg-[#cbd8c9]" />
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#789078]">
-            Cada visita es diferente. El cuidado, siempre con amor.
+            Tocá cualquier foto para verla en grande.
           </p>
           <span className="h-px w-10 bg-[#cbd8c9]" />
         </div>
       </div>
+
+      {selectedCat && createPortal(
+        <div
+          className="fixed inset-0 z-[120] flex h-dvh w-screen items-center justify-center bg-[#101b16]/95 p-3 backdrop-blur-md sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Foto ampliada"
+          onClick={() => setSelectedPhotoIndex(null)}
+        >
+          <button type="button" onClick={() => setSelectedPhotoIndex(null)} aria-label="Cerrar imagen" className="absolute right-4 top-4 z-10 rounded-full bg-white/15 p-2.5 text-white transition hover:bg-white/25">
+            <X className="h-6 w-6" />
+          </button>
+          <button type="button" onClick={(event) => { event.stopPropagation(); setSelectedPhotoIndex((index) => index === null ? index : (index - 1 + cats.length) % cats.length); }} aria-label="Foto anterior" className="absolute left-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:flex">
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <button type="button" onClick={(event) => { event.stopPropagation(); setSelectedPhotoIndex((index) => index === null ? index : (index + 1) % cats.length); }} aria-label="Foto siguiente" className="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 sm:flex">
+            <ChevronRight className="h-6 w-6" />
+          </button>
+          <figure className="flex h-full w-full max-w-6xl flex-col items-center justify-center gap-3" onClick={(event) => event.stopPropagation()}>
+            <img src={selectedCat.image} alt="Foto ampliada de un gato cuidado por Brenda" referrerPolicy="no-referrer" className="max-h-[min(86dvh,920px)] max-w-[min(96vw,1100px)] rounded-2xl object-contain shadow-2xl" />
+            <figcaption className="text-sm font-semibold text-white/80">{selectedPhotoIndex + 1} de {cats.length}</figcaption>
+          </figure>
+        </div>,
+        document.body,
+      )}
     </section>
   );
 };
