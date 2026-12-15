@@ -35,62 +35,56 @@ export const CatGallerySection: React.FC = () => {
 
   if (!cats.length) return null;
 
-  const rotations = ['-rotate-[1.2deg]', 'rotate-[1deg]', 'rotate-[-0.5deg]', 'rotate-[1.5deg]', 'rotate-0', 'rotate-[-1deg]'];
-  const sizes = ['aspect-[4/5]', 'aspect-[5/4]', 'aspect-[3/4]', 'aspect-square', 'aspect-[4/5]', 'aspect-[5/4]'];
+  const imageRatios = ['aspect-[4/5]', 'aspect-[5/4]', 'aspect-[3/4]', 'aspect-square', 'aspect-[4/5]', 'aspect-[5/4]', 'aspect-[3/4]', 'aspect-square'];
 
   return (
-    <section id="fotos" className="overflow-hidden bg-[#e2e8dc] py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-9 max-w-2xl text-center sm:mb-12">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#275240]/10 bg-white/60 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#66816d] sm:text-xs">
-            <span aria-hidden="true">✳</span> Un álbum lleno de bigotes
-          </span>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#275240] sm:text-3xl">Michis que ya cuidé</h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#275240]/65 sm:text-base">
-            Cada uno tiene su historia. Estas son algunas de las caritas que sus familias me confiaron.
-          </p>
+    <section id="fotos" className="bg-[#f7f8f4] py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#789078] sm:text-xs">La familia BrendaCatSitter</p>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#275240] sm:text-4xl">Conocé a mis michis</h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#526b59] sm:text-base">
+              Algunas de las caritas que alegraron mis días y que sus familias me confiaron.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 self-start rounded-full border border-[#275240]/10 bg-white px-4 py-2 sm:self-auto">
+            <span className="h-2 w-2 rounded-full bg-[#86a58a]" />
+            <span className="text-xs font-semibold tabular-nums text-[#275240]">{cats.length} michis en la galería</span>
+          </div>
         </div>
 
-        <div className="relative rounded-[2rem] border border-[#275240]/10 bg-[#f5f4ec] p-3 shadow-[0_18px_55px_rgba(39,82,64,0.08)] sm:p-7 lg:p-9">
-          <span aria-hidden="true" className="pointer-events-none absolute left-5 top-5 hidden -rotate-12 text-2xl text-[#c58d9b]/70 sm:block">✳</span>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-7 right-7 hidden rotate-12 text-3xl text-[#9aaf91]/70 sm:block">♡</span>
-
-          <div className="columns-2 gap-4 sm:columns-3 sm:gap-5 lg:columns-4 lg:gap-6">
-            {cats.map((cat, index) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedPhotoIndex(index)}
-                aria-label={`Ver foto de ${cat.name}`}
-                className={`group mb-4 block w-full break-inside-avoid text-left sm:mb-5 ${rotations[index % rotations.length]} transition duration-300 ease-out hover:z-10 hover:rotate-0 hover:scale-[1.035] hover:drop-shadow-xl focus-visible:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#66816d] focus-visible:ring-offset-4`}
-              >
-                <span className="block rounded-[5px] bg-white p-2 pb-3 shadow-[0_3px_12px_rgba(39,82,64,0.12)] sm:p-2.5 sm:pb-4">
-                  <span className={`block overflow-hidden bg-[#e5e8df] ${sizes[index % sizes.length]}`}>
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.06]"
-                    />
-                  </span>
-                  <span className="mt-2 block truncate px-1 text-center font-display text-xs font-bold tracking-wide text-[#275240] sm:mt-3 sm:text-sm">
-                    {cat.name}
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <p className="mt-5 text-center text-[10px] font-medium tracking-wide text-[#275240]/45 sm:mt-7 sm:text-xs">
-            Hechos de momentos reales, ronroneos y mucho cariño.
-          </p>
+        <div className="columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+          {cats.map((cat, index) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedPhotoIndex(index)}
+              aria-label={`Ver foto de ${cat.name}`}
+              className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-[#e4e9e1] text-left shadow-[0_2px_10px_rgba(39,82,64,0.06)] outline-none transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(39,82,64,0.16)] focus-visible:ring-2 focus-visible:ring-[#66816d] focus-visible:ring-offset-4 sm:mb-4"
+            >
+              <div className={`relative overflow-hidden ${imageRatios[index % imageRatios.length]}`}>
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#14231c]/75 via-transparent to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
+                  <span className="truncate font-display text-sm font-bold text-white drop-shadow-sm sm:text-base">{cat.name}</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white opacity-100 backdrop-blur-sm transition duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100" aria-hidden="true">↗</span>
+                </div>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
 
       {selectedCat && createPortal(
         <div
-          className="fixed inset-0 z-[120] flex h-dvh w-screen items-center justify-center bg-[#14231c]/95 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[120] flex h-dvh w-screen items-center justify-center bg-[#101b16]/95 p-3 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Foto de ${selectedCat.name}`}
@@ -131,7 +125,7 @@ export const CatGallerySection: React.FC = () => {
               src={selectedCat.image}
               alt={selectedCat.name}
               referrerPolicy="no-referrer"
-              className="max-h-[min(86dvh,920px)] max-w-[min(96vw,1100px)] rounded-xl object-contain shadow-2xl"
+              className="max-h-[min(86dvh,920px)] max-w-[min(96vw,1100px)] rounded-2xl object-contain shadow-2xl"
             />
             <figcaption className="font-display text-lg font-bold text-white sm:text-2xl">{selectedCat.name}</figcaption>
           </figure>
