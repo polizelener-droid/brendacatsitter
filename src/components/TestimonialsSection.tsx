@@ -20,7 +20,12 @@ export const TestimonialsSection: React.FC = () => {
   }, [currentIndex, maxIndex]);
 
   const move = (direction: number) => {
-    setCurrentIndex((index) => Math.min(maxIndex, Math.max(0, index + direction)));
+    setCurrentIndex((index) => {
+      if (maxIndex === 0) return 0;
+      if (index + direction > maxIndex) return 0;
+      if (index + direction < 0) return maxIndex;
+      return index + direction;
+    });
   };
 
   return (
@@ -35,11 +40,10 @@ export const TestimonialsSection: React.FC = () => {
             <p className="mt-2 text-sm text-[#52715d]">Opiniones reales de tutores publicadas en Instagram.</p>
           </div>
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="text-xs text-[#52715d] tabular-nums mr-2">{testimonials.length ? currentIndex + 1 : 0}–{Math.min(currentIndex + cardsPerPage, testimonials.length)} / {testimonials.length}</span>
-            <button onClick={() => move(-1)} disabled={currentIndex === 0} aria-label="Opiniones anteriores" className="w-10 h-10 rounded-full bg-white border border-[#275240]/15 text-[#275240] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed hover:bg-[#f7f9f5] transition-colors">
+            <button onClick={() => move(-1)} aria-label="Opiniones anteriores" className="w-10 h-10 rounded-full bg-white border border-[#275240]/15 text-[#275240] flex items-center justify-center hover:bg-[#f7f9f5] transition-colors">
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <button onClick={() => move(1)} disabled={currentIndex >= maxIndex} aria-label="Más opiniones" className="w-10 h-10 rounded-full bg-white border border-[#275240]/15 text-[#275240] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed hover:bg-[#f7f9f5] transition-colors">
+            <button onClick={() => move(1)} aria-label="Más opiniones" className="w-10 h-10 rounded-full bg-white border border-[#275240]/15 text-[#275240] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed hover:bg-[#f7f9f5] transition-colors">
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
@@ -69,6 +73,12 @@ export const TestimonialsSection: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="flex justify-center items-center gap-2 mt-5" aria-label="Elegir grupo de opiniones">
+          {Array.from({ length: maxIndex + 1 }, (_, index) => (
+            <button key={index} onClick={() => setCurrentIndex(index)} aria-label={'Ir a opiniones ' + (index + 1)} aria-current={currentIndex === index ? 'true' : undefined} className={'h-2 rounded-full transition-all duration-300 ' + (currentIndex === index ? 'w-7 bg-[#275240]' : 'w-2 bg-[#275240]/25 hover:bg-[#275240]/50')} />
+          ))}
         </div>
       </div>
     </section>
