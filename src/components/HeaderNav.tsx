@@ -21,11 +21,10 @@ export const HeaderNav: React.FC = () => {
   };
 
   const navLinks = [
-    { name: 'Servicios & Tarifas', href: '#servicios' },
-    { name: 'Sobre Mí', href: '#sobre-mi' },
-    { name: 'Clientes Felices', href: '#resenas' },
-    { name: 'Testimonios', href: '#resenas' },
-    { name: 'Cobertura', href: '#zonas-presupuesto' },
+    { name: 'Sobre mí', href: '#sobre-mi' },
+    { name: 'Servicios', href: '#servicios' },
+    { name: 'Zonas y tarifas', href: '#zonas-presupuesto' },
+    { name: 'Opiniones', href: '#resenas' },
     { name: 'Contacto', href: '#contacto' },
   ];
 
