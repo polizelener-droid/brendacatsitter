@@ -55,28 +55,17 @@ export const FaqSection: React.FC = () => (
     <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#c9d8c8]/45 blur-3xl" />
 
     <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-2xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#275240]/10 bg-white/70 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#52745f]">
-            <PawPrint className="h-3.5 w-3.5" aria-hidden="true" />
-            Antes de reservar
-          </div>
-          <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#275240] sm:text-4xl">
-            Algunas dudas, <span className="text-[#8b6680]">resueltas.</span>
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#275240]/65 sm:text-base">
-            Todo lo que necesitás saber para que vos estés tranquilo y tu michi, en buenas patas.
-          </p>
+      <div className="mb-8 max-w-2xl sm:mb-10">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#275240]/10 bg-white/70 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#52745f]">
+          <PawPrint className="h-3.5 w-3.5" aria-hidden="true" />
+          Antes de reservar
         </div>
-        <div className="hidden shrink-0 items-center gap-3 rounded-2xl border border-white/80 bg-white/60 px-4 py-3 sm:flex">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f8ddea] text-[#935b77]">
-            <PawPrint className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <p className="text-xs font-extrabold text-[#275240]">Cuidado con amor</p>
-            <p className="text-[11px] text-[#275240]/60">Cada michi tiene su rutina.</p>
-          </div>
-        </div>
+        <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#275240] sm:text-4xl">
+          Algunas dudas, <span className="text-[#8b6680]">resueltas.</span>
+        </h2>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#275240]/65 sm:text-base">
+          Todo lo que necesitás saber antes de reservar el cuidado de tu gato.
+        </p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
