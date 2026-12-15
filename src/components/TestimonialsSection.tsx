@@ -6,6 +6,7 @@ export const TestimonialsSection: React.FC = () => {
   const { testimonials } = useContent();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerPage, setCardsPerPage] = useState(3);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const updateCards = () => setCardsPerPage(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
@@ -18,6 +19,14 @@ export const TestimonialsSection: React.FC = () => {
   useEffect(() => {
     if (currentIndex > maxIndex) setCurrentIndex(maxIndex);
   }, [currentIndex, maxIndex]);
+
+  useEffect(() => {
+    if (isPaused || maxIndex === 0) return;
+    const timer = window.setInterval(() => {
+      setCurrentIndex((index) => index >= maxIndex ? 0 : index + 1);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [isPaused, maxIndex]);
 
   const move = (direction: number) => {
     setCurrentIndex((index) => {
@@ -49,7 +58,7 @@ export const TestimonialsSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="overflow-hidden">
+        <div className="overflow-hidden" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)} onFocusCapture={() => setIsPaused(true)} onBlurCapture={() => setIsPaused(false)}>
           <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${currentIndex * (100 / cardsPerPage)}%)` }}>
             {testimonials.map((item) => (
               <div key={item.id} className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-2 py-2">
