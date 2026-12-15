@@ -10,6 +10,7 @@ export const CatGallerySection: React.FC = () => {
     a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }),
   );
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const [galleryTab, setGalleryTab] = useState<'selection' | 'all'>('selection');
   const selectedCat = selectedPhotoIndex === null ? null : cats[selectedPhotoIndex];
 
   useEffect(() => {
@@ -36,6 +37,7 @@ export const CatGallerySection: React.FC = () => {
   if (!cats.length) return null;
 
   const imageRatios = ['aspect-[4/5]', 'aspect-[5/4]', 'aspect-[3/4]', 'aspect-square', 'aspect-[4/5]', 'aspect-[5/4]', 'aspect-[3/4]', 'aspect-square'];
+  const displayedCats = galleryTab === 'selection' ? cats.slice(0, 8) : cats;
 
   return (
     <section id="fotos" className="bg-[#f7f8f4] py-14 sm:py-20">
