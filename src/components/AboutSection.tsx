@@ -1,6 +1,5 @@
 import React from 'react';
-import { Camera, Heart } from 'lucide-react';
-import brendaPhoto from '../assets/images/brenda_con_gato.png';
+import brendaPhoto from '../assets/images/brenda-michis.jpg';
 
 export const AboutSection: React.FC = () => {
   return (
@@ -10,7 +9,7 @@ export const AboutSection: React.FC = () => {
           <div className="mx-auto w-full max-w-[280px]">
             <img
               src={brendaPhoto}
-              alt="Brenda junto a un gato"
+              alt="Brenda cepillando a un gato, con otros dos michis"
               referrerPolicy="no-referrer"
               className="aspect-[4/5] w-full rounded-2xl object-cover shadow-sm"
             />
@@ -24,19 +23,8 @@ export const AboutSection: React.FC = () => {
               Hola, soy Brenda
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#275240]/80 sm:text-base md:mx-0">
-              Cuido gatos a domicilio para que puedan quedarse tranquilos en su casa, respetando sus rutinas y su personalidad mientras vos estás afuera.
+              Los gatos son mi debilidad, y por amor a ellos empecé de a poco. Hoy los cuido en sus casas, donde se sienten seguros, con sus mimos, sus juegos y sus horarios de siempre, para que vos puedas irte tranquilo.
             </p>
-
-            <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#e2e8dc] px-3 py-2 text-xs font-bold text-[#275240]">
-                <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                Cuidado personalizado
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#e2e8dc] px-3 py-2 text-xs font-bold text-[#275240]">
-                <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-                Fotos y videos en cada visita
-              </span>
-            </div>
           </div>
         </div>
       </div>
