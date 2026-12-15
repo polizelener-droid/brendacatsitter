@@ -7,6 +7,7 @@ import {
   Pause,
   Play,
   Heart,
+  Quote,
 } from 'lucide-react';
 
 export const TestimonialsSection: React.FC = () => {
@@ -85,6 +86,7 @@ export const TestimonialsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div className="max-w-2xl">
+            <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#8b6680]">Experiencias reales</p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#275240] tracking-tight font-display">
               Lo que dicen las familias que me confían sus gatos
             </h2>
@@ -130,11 +132,14 @@ export const TestimonialsSection: React.FC = () => {
             className="flex transition-transform duration-500 ease-out"
             style={{ transform: `translateX(-${currentIndex * (100 / cardsPerPage)}%)` }}
           >
-            {testimonials.map((item) => (
+            {testimonials.map((item, index) => (
+              (() => { const featured = index === currentIndex + Math.floor(cardsPerPage / 2); return (
               <div key={item.id} className="w-full sm:w-1/2 lg:w-1/3 shrink-0 flex flex-col px-2">
-                <div className="bg-white p-6 rounded-2xl border border-[#e2e8dc] shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between h-full group">
+                <div className={`relative overflow-hidden p-6 sm:p-7 rounded-[1.6rem] border transition-all duration-500 flex flex-col justify-between h-full group ${featured ? "bg-white border-[#8b6680]/30 shadow-[0_14px_35px_rgba(39,82,64,0.13)] -translate-y-1" : "bg-[#f8faf6] border-[#275240]/10 shadow-sm hover:-translate-y-1 hover:shadow-md"}`}>
+                  <div className={`absolute left-0 top-0 h-1.5 w-full ${featured ? "bg-[#8b6680]" : "bg-[#cbd8c5]"}`} />
                   <div>
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center justify-between mb-5">
+                      <Quote className={`h-7 w-7 ${featured ? "text-[#8b6680]" : "text-[#b9c9b2]"}`} />
                       <div className="flex items-center gap-3">
                         <div className="p-0.5 rounded-full bg-gradient-to-tr from-[#e2e8dc] via-[#275240] to-[#275240] shrink-0">
                           <div className="w-8 h-8 rounded-full bg-[#e2e8dc] text-[#275240] font-bold text-xs flex items-center justify-center border-2 border-white font-display">
@@ -157,12 +162,12 @@ export const TestimonialsSection: React.FC = () => {
 
                     </div>
 
-                    <p className="text-[#275240] text-xs sm:text-sm leading-relaxed font-normal mb-5 italic">
+                    <p className="text-[#275240] text-sm sm:text-[15px] leading-relaxed font-medium mb-6">
                       "{item.quote}"
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#e2e8dc] flex items-center justify-between mt-auto text-xs">
+                  <div className="pt-4 border-t border-[#e2e8dc] flex items-center justify-between mt-auto text-xs">
                     {item.catName ? (
                       <span className="font-bold text-[#275240] bg-[#e2e8dc] px-3 py-1 rounded-md border border-[#e2e8dc] text-[11px] font-display">
                         🐱 {item.catName}
@@ -178,6 +183,7 @@ export const TestimonialsSection: React.FC = () => {
                   </div>
                 </div>
               </div>
+              ); })()
             ))}
           </div>
         </div>
