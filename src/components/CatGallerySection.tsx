@@ -56,31 +56,60 @@ export const CatGallerySection: React.FC = () => {
           </div>
         </div>
 
-        <div className="columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
-          {cats.map((cat, index) => (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
+          <div className="inline-flex rounded-full border border-[#275240]/10 bg-white p-1 shadow-sm" role="tablist" aria-label="Mostrar fotos">
             <button
-              key={cat.id}
               type="button"
-              onClick={() => setSelectedPhotoIndex(index)}
-              aria-label={`Ver foto de ${cat.name}`}
-              className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-[#e4e9e1] text-left shadow-[0_2px_10px_rgba(39,82,64,0.06)] outline-none transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(39,82,64,0.16)] focus-visible:ring-2 focus-visible:ring-[#66816d] focus-visible:ring-offset-4 sm:mb-4"
+              role="tab"
+              aria-selected={galleryTab === 'selection'}
+              onClick={() => setGalleryTab('selection')}
+              className={`rounded-full px-4 py-2 text-xs font-bold transition sm:px-5 sm:text-sm ${galleryTab === 'selection' ? 'bg-[#275240] text-white shadow-sm' : 'text-[#526b59] hover:bg-[#f0f3ed]'}`}
             >
-              <div className={`relative overflow-hidden ${imageRatios[index % imageRatios.length]}`}>
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.07]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#14231c]/75 via-transparent to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
-                  <span className="truncate font-display text-sm font-bold text-white drop-shadow-sm sm:text-base">{cat.name}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white opacity-100 backdrop-blur-sm transition duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100" aria-hidden="true">↗</span>
-                </div>
-              </div>
+              Una selección
             </button>
-          ))}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={galleryTab === 'all'}
+              onClick={() => setGalleryTab('all')}
+              className={`rounded-full px-4 py-2 text-xs font-bold transition sm:px-5 sm:text-sm ${galleryTab === 'all' ? 'bg-[#275240] text-white shadow-sm' : 'text-[#526b59] hover:bg-[#f0f3ed]'}`}
+            >
+              Ver todos
+            </button>
+          </div>
+          <span className="text-xs font-medium text-[#789078]">
+            {galleryTab === 'selection' ? `Mostrando ${displayedCats.length} de ${cats.length}` : `Los ${cats.length} michis`}
+          </span>
+        </div>
+
+        <div className="columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+          {displayedCats.map((cat) => {
+            const index = cats.indexOf(cat);
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedPhotoIndex(index)}
+                aria-label={`Ver foto de ${cat.name}`}
+                className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-[#e4e9e1] text-left shadow-[0_2px_10px_rgba(39,82,64,0.06)] outline-none transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(39,82,64,0.16)] focus-visible:ring-2 focus-visible:ring-[#66816d] focus-visible:ring-offset-4 sm:mb-4"
+              >
+                <div className={`relative overflow-hidden ${imageRatios[index % imageRatios.length]}`}>
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14231c]/75 via-transparent to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
+                    <span className="truncate font-display text-sm font-bold text-white drop-shadow-sm sm:text-base">{cat.name}</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white opacity-100 backdrop-blur-sm transition duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100" aria-hidden="true">↗</span>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
