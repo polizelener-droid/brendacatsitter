@@ -16,9 +16,11 @@ import { LogoLightbox } from '../components/LogoLightbox';
 export const HomePage: React.FC = () => {
   useEffect(() => {
     const isCatsRoute = window.location.pathname === '/gatos';
-    if (isCatsRoute) {
+    const isZonesRoute = window.location.pathname === '/zonas';
+    if (isCatsRoute || isZonesRoute) {
       requestAnimationFrame(() => {
-        document.getElementById('fotos')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+        const targetId = isCatsRoute ? 'fotos' : 'zonas-presupuesto';
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'auto', block: 'start' });
       });
     } else {
       window.scrollTo(0, 0);
