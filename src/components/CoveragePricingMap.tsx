@@ -93,6 +93,7 @@ const RegionLabel: React.FC<{ x: number; y: number; name: string; size: number; 
 
 const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
   const activeName = state.name ?? state.selected;
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
   const activeTile = coverageTiles.find((t) => t.name === activeName) ?? null;
   const activeZone = activeTile ? zones.find((z) => z.key === activeTile.zone)! : null;
   const activeRegion = activeTile ? tileRegion.get(activeTile.name) ?? null : null;
@@ -177,13 +178,13 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
             ))}
           </g>
 
-          {/* Nombres de barrios con cobertura */}
-          <g className="hidden sm:block">
+          {/* Nombres de barrios con cobertura: visibles también en celular */}
+          <g>
             {covered.map((r) => {
               const tile = coverageTiles.find((t) => t.name === r.tile)!;
               const isActive = r === activeRegion;
               return (
-                <RegionLabel key={r.tile} x={LABEL_OVERRIDE[r.tile!]?.[0] ?? r.lx} y={LABEL_OVERRIDE[r.tile!]?.[1] ?? r.ly} name={tile.name} size={isActive ? 12 : 10.5} weight={isActive ? 900 : 800}
+                <RegionLabel key={r.tile} x={LABEL_OVERRIDE[r.tile!]?.[0] ?? r.lx} y={LABEL_OVERRIDE[r.tile!]?.[1] ?? r.ly} name={tile.name} size={isActive ? (isMobile ? 10.5 : 12) : (isMobile ? 8.5 : 10.5)} weight={isActive ? 900 : 800}
                   fill={isActive ? '#1f4334' : '#275240'} opacity={activeRegion && !isActive ? 0.45 : 0.9} halo={markerColors[tile.zone].soft} />
               );
             })}
