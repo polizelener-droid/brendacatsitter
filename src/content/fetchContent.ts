@@ -182,9 +182,23 @@ export async function fetchSiteContent(): Promise<SiteContent> {
     const baseCats = hasCompleteRemoteGallery ? remoteCatsWithImages : DEFAULT_CONTENT.cats;
     const cats = mergeCats(baseCats, adminCats);
 
-    const testimonials =
+    const remoteTestimonials =
       testimonialsRes.data && testimonialsRes.data.length > 0
         ? testimonialsRes.data.map(mapTestimonial)
+        : [];
+    // Las reseñas nuevas de Instagram se mantienen visibles aunque ya existan
+    // testimonios administrados en Supabase.
+    const recentInstagramTestimonials = DEFAULT_CONTENT.testimonials.filter((item) =>
+      item.id.startsWith('ig-'),
+    );
+    const testimonials =
+      remoteTestimonials.length > 0
+        ? [
+            ...remoteTestimonials,
+            ...recentInstagramTestimonials.filter(
+              (local) => !remoteTestimonials.some((remote) => remote.id === local.id),
+            ),
+          ]
         : DEFAULT_CONTENT.testimonials;
     const services =
       servicesRes.data && servicesRes.data.length > 0
