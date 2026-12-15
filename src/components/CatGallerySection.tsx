@@ -54,7 +54,7 @@ export const CatGallerySection: React.FC = () => {
             const photos = cats.filter((_, index) => index % SHOWCASES.length === cardIndex);
             const selectedPhotos = photos.length ? photos : cats.slice(cardIndex, cardIndex + 1);
             const cover = selectedPhotos[0];
-            const supporting = selectedPhotos.slice(1, 3);
+            const supporting = selectedPhotos.slice(1);
 
             return (
               <article
@@ -79,9 +79,9 @@ export const CatGallerySection: React.FC = () => {
                 </div>
 
                 {supporting.length > 0 && (
-                  <div className="grid h-24 grid-cols-2 gap-1.5 bg-white p-1.5">
+                  <div className="grid grid-cols-3 gap-1.5 bg-white p-1.5 sm:grid-cols-4">
                     {supporting.map((cat) => (
-                      <div key={cat.id} className="overflow-hidden rounded-lg bg-[#e2e8dc]">
+                      <div key={cat.id} className="aspect-square overflow-hidden rounded-lg bg-[#e2e8dc]">
                         <img
                           src={cat.image}
                           alt="Otra visita de BrendaCatSitter"
@@ -91,7 +91,6 @@ export const CatGallerySection: React.FC = () => {
                         />
                       </div>
                     ))}
-                    {supporting.length === 1 && <div className="rounded-lg bg-[#e2e8dc]" />}
                   </div>
                 )}
 
