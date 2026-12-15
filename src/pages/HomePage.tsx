@@ -15,7 +15,14 @@ import { LogoLightbox } from '../components/LogoLightbox';
 
 export const HomePage: React.FC = () => {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const isCatsRoute = window.location.pathname === '/gatos';
+    if (isCatsRoute) {
+      requestAnimationFrame(() => {
+        document.getElementById('fotos')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     const root = document.documentElement;
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-reveal]'));
