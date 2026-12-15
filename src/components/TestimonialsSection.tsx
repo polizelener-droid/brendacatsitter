@@ -46,7 +46,7 @@ export const TestimonialsSection: React.FC = () => {
     if (!isPlaying || maxIndex <= 0) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-    }, 2000);
+    }, 4500);
     return () => clearInterval(interval);
   }, [isPlaying, maxIndex]);
 
