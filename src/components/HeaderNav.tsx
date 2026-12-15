@@ -21,11 +21,11 @@ export const HeaderNav: React.FC = () => {
   };
 
   const navLinks = [
-    { name: 'Qué incluye', href: '#incluye' },
-    { name: 'Cómo reservar', href: '#como-reservar' },
-    { name: 'Zonas y presupuesto', href: '#zonas-presupuesto' },
-    { name: 'Michis cuidados', href: '#fotos' },
-    { name: 'Reseñas', href: '#resenas' },
+    { name: 'Servicios & Tarifas', href: '#servicios' },
+    { name: 'Sobre Mí', href: '#sobre-mi' },
+    { name: 'Clientes Felices', href: '#fotos' },
+    { name: 'Testimonios', href: '#resenas' },
+    { name: 'Cobertura', href: '#zonas-presupuesto' },
     { name: 'Contacto', href: '#contacto' },
   ];
 
