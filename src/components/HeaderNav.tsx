@@ -26,6 +26,7 @@ export const HeaderNav: React.FC = () => {
     { name: 'Fotos', href: '#fotos' },
     { name: 'Zonas y tarifas', href: '#zonas-presupuesto' },
     { name: 'Opiniones', href: '#resenas' },
+    { name: 'Preguntas frecuentes', href: '#preguntas' },
     { name: 'Contacto', href: '#contacto' },
   ];
 
