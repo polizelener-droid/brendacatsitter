@@ -15,24 +15,6 @@ import {
 
 const faqs = [
   {
-    question: '¿Cómo se realiza la entrega y devolución de las llaves?',
-    answer: 'La entrega y devolución de las llaves quedan a cargo del cliente. Coordinamos previamente cómo y cuándo realizarlas.',
-    icon: KeyRound,
-    number: '07',
-  },
-  {
-    question: '¿Qué formas de pago aceptás y cuándo se abona?',
-    answer: 'Acepto efectivo y transferencia. Para confirmar la reserva, se abona el 50% del total por adelantado y el 50% restante al finalizar el servicio.',
-    icon: CreditCard,
-    number: '08',
-  },
-  {
-    question: '¿Qué pasa si cancelo o vuelvo antes de lo previsto?',
-    answer: 'Las reservas no tienen reintegro, incluso si volvés antes de la fecha prevista y ya no necesitás todas las visitas contratadas. Si necesitás cambiar las fechas, podemos reprogramar el servicio, sujeto a disponibilidad.',
-    icon: CalendarX2,
-    number: '09',
-  },
-  {
     question: '¿Cuánto dura cada visita?',
     answer: 'Cada visita dura 45 minutos. Durante ese tiempo me ocupo del cuidado, la rutina, la higiene, el juego y la compañía de tu gato.',
     icon: Clock3,
@@ -45,28 +27,40 @@ const faqs = [
     number: '02',
   },
   {
-    question: '¿Con quién hablo para reservar?',
-    answer: 'Hablás directamente conmigo, Brenda, sin importar si estás en Zona 1 o Zona 2.',
-    icon: MessageCircle,
-    number: '03',
-  },
-  {
     question: '¿Qué pasa si mi barrio no aparece?',
     answer: 'Si tu barrio queda cerca de mi zona de cobertura, escribime igual. Reviso la ubicación y mi disponibilidad antes de confirmarte.',
     icon: MapPin,
-    number: '04',
+    number: '03',
   },
   {
     question: '¿Puedo saber el precio antes de escribir?',
     answer: 'Sí. En “Zonas, tarifas y presupuesto” podés elegir tu zona, cantidad de gatos y días para obtener un presupuesto estimado antes de escribirme.',
     icon: Calculator,
-    number: '05',
+    number: '04',
   },
   {
     question: '¿Hay una instancia para conocernos antes?',
     answer: 'Sí. Podemos coordinar una entrevista presencial o una charla virtual gratuita antes de que reserves el servicio.',
     icon: Coffee,
+    number: '05',
+  },
+  {
+    question: '¿Cómo se realiza la entrega y devolución de las llaves?',
+    answer: 'La entrega y devolución de las llaves quedan a cargo del cliente. Coordinamos previamente cómo y cuándo realizarlas.',
+    icon: KeyRound,
     number: '06',
+  },
+  {
+    question: '¿Qué formas de pago aceptás y cuándo se abona?',
+    answer: 'Acepto efectivo y transferencia. Para confirmar la reserva, se abona el 50% del total por adelantado y el 50% restante al finalizar el servicio.',
+    icon: CreditCard,
+    number: '07',
+  },
+  {
+    question: '¿Qué pasa si cancelo o vuelvo antes de lo previsto?',
+    answer: 'Las reservas no tienen reintegro, incluso si volvés antes de la fecha prevista y ya no necesitás todas las visitas contratadas. Si necesitás cambiar las fechas, podemos reprogramar el servicio, sujeto a disponibilidad.',
+    icon: CalendarX2,
+    number: '08',
   },
 ] as const;
 
