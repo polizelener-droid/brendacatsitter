@@ -631,8 +631,6 @@ export const COVERAGE_NEIGHBORHOODS = [
   'Almagro',
   'Caballito',
   'Flores',
-  'San Isidro',
-  'Acassuso',
   'Villa Ortuzar',
   'La Lucila',
   'Olivos',
