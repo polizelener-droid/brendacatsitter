@@ -171,7 +171,7 @@ export async function fetchSiteContent(): Promise<SiteContent> {
     const rates = ratesRes.data ? mapRates(ratesRes.data) : DEFAULT_CONTENT.rates;
     const neighborhoods =
       hoodsRes.data && hoodsRes.data.length > 0
-        ? [...new Set(hoodsRes.data.map((r) => String(r.name)))].filter((name) => !['San Isidro', 'Acassuso', 'Martínez'].includes(name))
+        ? [...new Set([...hoodsRes.data.map((r) => String(r.name)), 'Villa Ortuzar'])].filter((name) => !['San Isidro', 'Acassuso', 'Martínez'].includes(name))
         : DEFAULT_CONTENT.neighborhoods;
 
     const remoteCats =
