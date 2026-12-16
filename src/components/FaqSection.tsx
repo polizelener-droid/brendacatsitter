@@ -2,15 +2,36 @@ import React from 'react';
 import {
   Calculator,
   Camera,
+  CreditCard,
   ChevronDown,
   Clock3,
   Coffee,
   MapPin,
   MessageCircle,
+  KeyRound,
+  CalendarX2,
   PawPrint,
 } from 'lucide-react';
 
 const faqs = [
+  {
+    question: '¿Cómo se realiza la entrega y devolución de las llaves?',
+    answer: 'La entrega y devolución de las llaves quedan a cargo del cliente. Coordinamos previamente cómo y cuándo realizarlas.',
+    icon: KeyRound,
+    number: '07',
+  },
+  {
+    question: '¿Qué formas de pago aceptás y cuándo se abona?',
+    answer: 'Acepto efectivo y transferencia. Para confirmar la reserva, se abona el 50% del total por adelantado y el 50% restante al finalizar el servicio.',
+    icon: CreditCard,
+    number: '08',
+  },
+  {
+    question: '¿Qué pasa si cancelo o vuelvo antes de lo previsto?',
+    answer: 'Las reservas no tienen reintegro, incluso si volvés antes de la fecha prevista y ya no necesitás todas las visitas contratadas. Si necesitás cambiar las fechas, podemos reprogramar el servicio, sujeto a disponibilidad.',
+    icon: CalendarX2,
+    number: '09',
+  },
   {
     question: '¿Cuánto dura cada visita?',
     answer: 'Cada visita dura 45 minutos. Durante ese tiempo me ocupo del cuidado, la rutina, la higiene, el juego y la compañía de tu gato.',
