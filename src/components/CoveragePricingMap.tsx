@@ -24,8 +24,6 @@ const coverageTiles: NeighborhoodTile[] = [
   { name: 'Sáenz Peña', zone: 'zone1' }, { name: 'San Martín', zone: 'zone1' }, { name: 'Villa del Parque', zone: 'zone1' }, { name: 'Monte Castro', zone: 'zone1' },
   { name: 'Villa Ortuzar', zone: 'zone2' }, { name: 'Villa Crespo', zone: 'zone2' }, { name: 'Chacarita', zone: 'zone2' }, { name: 'Paternal', zone: 'zone2' },
   { name: 'Parque Chas', zone: 'zone2' },
-{ name: 'La Lucila', zone: 'zone2' }, { name: 'Olivos', zone: 'zone2' },
-  { name: 'Munro', zone: 'zone2' },
 ];
 
 const zones = [
