@@ -2,8 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { useContent } from '../content/ContentContext';
 import { CheckCircle, ChevronLeft, ChevronRight, Heart, MessageCircle, Send, Pause, Play } from 'lucide-react';
 
+const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
 export const TestimonialsSection: React.FC = () => {
-  const { testimonials } = useContent();
+  const { testimonials, cats } = useContent();
+  const findCatPhoto = (catName?: string) => {
+    if (!catName) return undefined;
+    const names = catName.split(/,| y /).map(normalize).filter(Boolean);
+    for (const name of names) {
+      const cat = cats.find((item) => normalize(item.name) === name);
+      if (cat?.image) return cat.image;
+    }
+    return undefined;
+  };
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerPage, setCardsPerPage] = useState(3);
   const [isPaused, setIsPaused] = useState(false);
@@ -67,15 +78,19 @@ export const TestimonialsSection: React.FC = () => {
               <div key={item.id} className="w-full sm:w-1/2 lg:w-1/3 shrink-0 px-2 py-2">
                 <article className="h-full min-h-[205px] bg-white rounded-xl border border-[#275240]/10 shadow-[0_2px_8px_rgba(39,82,64,0.06)] flex flex-col overflow-hidden">
                   <div className="px-5 pt-5 pb-4 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#e2e8dc] border border-[#275240]/10 flex items-center justify-center text-[#275240] font-bold text-sm shrink-0">
-                      {item.author.replace('@', '').charAt(0).toUpperCase()}
-                    </div>
+                    {findCatPhoto(item.catName) ? (
+                      <img src={findCatPhoto(item.catName)} alt={item.catName} loading="lazy" referrerPolicy="no-referrer" className="w-11 h-11 rounded-full border-2 border-[#dfb4c9] object-cover object-top shrink-0" />
+                    ) : (
+                      <div className="w-11 h-11 rounded-full bg-[#e2e8dc] border border-[#275240]/10 flex items-center justify-center text-[#275240] font-bold text-sm shrink-0">
+                        {item.author.replace('@', '').charAt(0).toUpperCase()}
+                      </div>
+                    )}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1">
                         <span className="font-bold text-[13px] text-[#275240] truncate">{item.author}</span>
                         {item.verified && <CheckCircle className="w-3.5 h-3.5 text-[#52715d] shrink-0" />}
                       </div>
-                      <p className="text-[11px] text-[#829187] mt-0.5">{item.date || 'Instagram'}</p>
+                      <p className="text-[11px] text-[#829187] mt-0.5">{item.catName ? `Cuidé a ${item.catName}` : item.date || 'Instagram'}</p>
                     </div>
                     <span className="text-[#8b6680] text-lg leading-none tracking-tight">•••</span>
                   </div>
