@@ -17,8 +17,6 @@ function safeCatCount(value: string): number { return Math.min(MAX_CATS, Math.ma
 function dateKey(year: number, month: number, day: number): string { return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`; }
 function dateFromKey(key: string): Date { const [year, month, day] = key.split('-').map(Number); return new Date(year, month - 1, day); }
 
-const zoneButtonStyles: Record<CoverageZone, string> = { 1: 'border-[#a8c9df] bg-[#dff1fb] text-[#3e6f8f]', 2: 'border-[#dfb4c9] bg-[#f8ddea] text-[#935b77]' };
-
 export const BudgetCalculatorSection: React.FC = () => {
   const { rates } = useContent();
   const today = new Date();
