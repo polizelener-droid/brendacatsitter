@@ -1,7 +1,7 @@
 import React from 'react';
 import { Camera, Clock, Heart, PawPrint, ArrowRight } from 'lucide-react';
 import { handleHashLinkClick } from '../utils/smoothScroll';
-import brendaHeroPhoto from '../assets/images/brenda_hero_cat_sitter_1785293436439.jpg';
+import brendaHeroPhoto from '../assets/images/brenda-con-gato.jpg';
 
 export const HeroSection: React.FC = () => {
   return (
