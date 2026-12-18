@@ -23,7 +23,7 @@ export const AboutSection: React.FC = () => {
               Hola, soy Brenda
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#275240]/80 sm:text-base md:mx-0">
-              Los gatos son mi debilidad, y por amor a ellos empecé de a poco. Hoy los cuido en sus casas, donde se sienten seguros, con sus mimos, sus juegos y sus horarios de siempre, para que vos puedas irte tranquilo.
+              Los gatos son mi debilidad y disfruto mucho compartir tiempo con ellos. Por eso los cuido en sus propias casas, respetando sus costumbres, sus espacios y su personalidad. Quiero que estén tranquilos y que vos puedas irte sabiendo que están acompañados y bien cuidados. Antes de empezar, coordinamos una entrevista gratuita para conocernos y charlar sobre todo lo que necesita tu michi.
             </p>
           </div>
         </div>
