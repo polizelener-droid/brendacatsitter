@@ -23,7 +23,18 @@
 }
 
 /* Títulos principales en mayúscula */
-h1, h2, h3, h4 {
+h1, h2 {
+  text-transform: uppercase;
+  font-weight: 800 !important;
+}
+
+h3, h4 {
+  text-transform: none;
+  font-weight: 700 !important;
+}
+
+/* Los h3 grandes funcionan como títulos de sección */
+h3[class*="text-3xl"], h3[class*="text-2xl"] {
   text-transform: uppercase;
   font-weight: 800 !important;
 }
