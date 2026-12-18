@@ -1,5 +1,5 @@
 import React from 'react';
-import brendaPhoto from '../assets/images/brenda-michis.jpg';
+import brendaPhoto from '../assets/images/brenda-con-gato.jpg';
 
 export const AboutSection: React.FC = () => {
   return (
@@ -9,9 +9,9 @@ export const AboutSection: React.FC = () => {
           <div className="mx-auto w-full max-w-[280px]">
             <img
               src={brendaPhoto}
-              alt="Brenda cepillando a un gato, con otros dos michis"
+              alt="Brenda sonriendo junto a un gato"
               referrerPolicy="no-referrer"
-              className="aspect-[4/5] w-full rounded-2xl object-cover shadow-sm"
+              className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_30%] shadow-sm"
             />
           </div>
 
