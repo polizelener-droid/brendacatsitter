@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useContent } from '../content/ContentContext';
-import { CheckCircle, ChevronLeft, ChevronRight, Heart, MessageCircle, Send, Pause, Play } from 'lucide-react';
+import { CheckCircle, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
@@ -100,9 +100,6 @@ export const TestimonialsSection: React.FC = () => {
                   </div>
 
                   <div className="px-5 py-3 border-t border-[#e9eee6] flex items-center gap-4 text-[#52715d]">
-                    <Heart className="w-[19px] h-[19px]" strokeWidth={1.7} />
-                    <MessageCircle className="w-[18px] h-[18px]" strokeWidth={1.7} />
-                    <Send className="w-[17px] h-[17px]" strokeWidth={1.7} />
                     <span className="ml-auto text-[10px] font-medium text-[#91a092]">Instagram</span>
                   </div>
                 </article>
