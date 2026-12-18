@@ -81,8 +81,8 @@ export const CatGallerySection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-0 sm:px-6 lg:px-8">
         <div className="mb-7 px-4 text-center sm:mb-9">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-[#789078] sm:text-xs">La familia BrendaCatSitter</p>
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#275240] sm:text-4xl">Conocé a mis michis</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#526b59] sm:text-base">Un desfile de bigotes, ronroneos y caritas que ya son parte de la familia.</p>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#275240] sm:text-4xl">Conocé a los michis que cuido</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#526b59] sm:text-base">Algunos de los gatitos que acompaño en sus casas, con mucho cariño y cuidado.</p>
         </div>
 
         <div className="relative space-y-3 sm:space-y-4">
