@@ -1,5 +1,5 @@
 import React from 'react';
-import brendaPhoto from '../assets/images/brenda-con-gato.jpg';
+import brendaPhoto from '../assets/images/WhatsApp Image 2026-12-18 at 12.20.42.jpeg';
 
 export const AboutSection: React.FC = () => {
   return (
