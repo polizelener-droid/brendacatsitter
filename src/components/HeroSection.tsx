@@ -30,12 +30,12 @@ export const HeroSection: React.FC = () => {
         </div>
 
         <h1 className="hero-intro-item hero-intro-3 font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] text-[#275240] sm:text-5xl lg:text-6xl">
-          Tu gato, cuidado y tranquilo
-          <span className="mt-1 block font-serif italic">en su propia casa.</span>
+          ¿Te vas de viaje?
+          <span className="mt-1 block font-serif italic">Tus gatos se quedan en las mejores manos.</span>
         </h1>
 
         <p className="hero-intro-item hero-intro-4 mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#275240]/80 sm:text-lg">
-          Voy a domicilio para cuidar a tu gato, respetar su rutina y mandarte fotos y videos en cada visita.
+          Soy Brenda, cat sitter a domicilio. Voy a tu casa para cuidar a tus michis con cariño, respetar sus rutinas y mandarte fotos y novedades de cada visita, para que puedas disfrutar de tu viaje con tranquilidad.
         </p>
 
         <div className="hero-intro-item hero-intro-5 mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -44,15 +44,14 @@ export const HeroSection: React.FC = () => {
             onClick={(e) => handleHashLinkClick(e, '#zonas-presupuesto')}
             className="inline-flex items-center justify-center rounded-2xl bg-[#275240] px-5 py-3.5 text-sm font-extrabold text-white shadow-md transition-transform hover:-translate-y-0.5"
           >
-            Ver zonas y presupuesto
+            Calculá tu presupuesto
           </a>
           <a
-            href="#contacto"
-            onClick={(e) => handleHashLinkClick(e, '#contacto')}
+            href="#sobre-mi"
+            onClick={(e) => handleHashLinkClick(e, '#sobre-mi')}
             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#275240]/15 bg-[#eef2eb] px-5 py-3.5 text-sm font-extrabold text-[#275240] shadow-sm transition-colors hover:bg-[#e5ebe1]"
           >
-            Escribime por WhatsApp
-            <MessageCircle className="h-4 w-4" />
+            Conoceme
           </a>
         </div>
 
