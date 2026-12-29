@@ -93,8 +93,8 @@ const CoverageMap: React.FC<{ state: Hover }> = ({ state }) => {
   const below = top < 22;
 
   return (
-    <div className="relative w-full overflow-hidden rounded-3xl border border-[#275240]/10 bg-[#e9ece3]" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}>
-      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className="absolute inset-0 h-full w-full select-none" role="img" aria-label="Mapa de barrios de Buenos Aires con zonas de cobertura" onClick={() => state.setSelected(null)}>
+    <div className="relative w-full overflow-hidden rounded-3xl border border-[#275240]/10 bg-[#e9ece3]" style={{ aspectRatio: `520 / 700` }}>
+      <svg viewBox="0 60 520 700" className="absolute inset-0 h-full w-full select-none" role="img" aria-label="Mapa de barrios de Buenos Aires con zonas de cobertura" onClick={() => state.setSelected(null)}>
         <defs>
           <pattern id="cov-waves" width="44" height="18" patternUnits="userSpaceOnUse">
             <path d="M2 10c5-5 9-5 14 0s9 5 14 0" fill="none" stroke="#4a7ea0" strokeOpacity="0.16" strokeWidth="1.6" strokeLinecap="round" />
