@@ -1058,5 +1058,25 @@
     "personality": [],
     "favoriteActivity": "",
     "visitsCount": 0
+  },
+  {
+    "id": "d371823c-d81f-45b1-9f97-91cc26c6604b",
+    "name": "Peque",
+    "owner": "",
+    "image": "/cats/peque-d371823c.jpg",
+    "story": "",
+    "personality": [],
+    "favoriteActivity": "",
+    "visitsCount": 0
+  },
+  {
+    "id": "7a90fdbe-0b10-4ae3-82d5-11dd89358959",
+    "name": "Renata",
+    "owner": "",
+    "image": "/cats/renata-7a90fdbe.jpg",
+    "story": "",
+    "personality": [],
+    "favoriteActivity": "",
+    "visitsCount": 0
   }
 ]
