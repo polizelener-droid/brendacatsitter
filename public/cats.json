@@ -1078,5 +1078,55 @@
     "personality": [],
     "favoriteActivity": "",
     "visitsCount": 0
+  },
+  {
+    "id": "a05f913e-0a5b-4f24-8c10-5746c858e938",
+    "name": "Marta",
+    "owner": "",
+    "image": "/cats/marta-a05f913e.jpg",
+    "story": "",
+    "personality": [],
+    "favoriteActivity": "",
+    "visitsCount": 0
+  },
+  {
+    "id": "22606b68-1fb2-44e4-a0d7-e8e0a574f72b",
+    "name": "Wec",
+    "owner": "",
+    "image": "/cats/wec-22606b68.jpg",
+    "story": "",
+    "personality": [],
+    "favoriteActivity": "",
+    "visitsCount": 0
+  },
+  {
+    "id": "b7c2ef85-7308-4e02-9bc3-284fc49bdc67",
+    "name": "Bubako",
+    "owner": "",
+    "image": "/cats/bubako-b7c2ef85.jpg",
+    "story": "",
+    "personality": [],
+    "favoriteActivity": "",
+    "visitsCount": 0
+  },
+  {
+    "id": "fcfce544-467d-4588-afd1-d6d8e1eccc41",
+    "name": "La Flaqui",
+    "owner": "",
+    "image": "/cats/la-flaqui-fcfce544.jpg",
+    "story": "",
+    "personality": [],
+    "favoriteActivity": "",
+    "visitsCount": 0
+  },
+  {
+    "id": "b2cd2400-fe7c-418c-892d-798ef0500a50",
+    "name": "Pepa",
+    "owner": "",
+    "image": "/cats/pepa-b2cd2400.jpg",
+    "story": "",
+    "personality": [],
+    "favoriteActivity": "",
+    "visitsCount": 0
   }
 ]
