@@ -224,7 +224,7 @@ export const CoveragePricingMap: React.FC = () => {
     <div id="zonas-presupuesto" className="mt-6 scroll-mt-24 rounded-[2rem] border border-[#275240]/12 bg-white p-5 shadow-sm sm:p-7">
       <h3 className="font-display text-2xl font-extrabold text-[#275240] sm:text-3xl">Zonas, tarifas y presupuesto</h3>
       <p className="mt-1.5 text-xs text-[#275240]/60 sm:text-sm">Buscá tu zona, revisá las tarifas por visita de 45 minutos y calculá un valor estimado para tu servicio.</p>
-      <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
         <div className="relative overflow-hidden rounded-3xl border border-[#275240]/10 bg-[#f7f7f3] p-4 lg:col-start-2 lg:row-start-1">
           <div className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(to_right,#27524012_1px,transparent_1px),linear-gradient(to_bottom,#27524012_1px,transparent_1px)] [background-size:28px_28px]" />
           <div className="relative flex flex-wrap gap-2.5">{coverageTiles.map((tile) => <Tile key={tile.name} tile={tile} state={state} />)}</div>
